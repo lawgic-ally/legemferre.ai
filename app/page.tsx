@@ -57,7 +57,7 @@ export default function Home() {
           <span className="brand-name">LEGEM <i>FERRE</i></span>
         </a>
         <nav className="main-nav" aria-label="Main navigation">
-          <a href="#standards">Standards</a>
+          <a href="/standards">Standards</a>
           <a href="#process">How it works</a>
           <a href="#principles">Principles</a>
         </nav>
@@ -75,7 +75,7 @@ export default function Home() {
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#process">See how it works <Arrow /></a>
-              <a className="text-link" href="#standards">Explore the standards <Arrow /></a>
+              <a className="text-link" href="/standards">Explore the standards <Arrow /></a>
             </div>
             <div className="hero-note">
               <span className="note-rule" />
@@ -131,7 +131,7 @@ export default function Home() {
               <div className="section-label"><span>02</span> THE WORK, IN THE OPEN</div>
               <h2>Standards are <em>living work.</em></h2>
             </div>
-            <p>Every proposal has a visible status, a reasoned record, and a path to revision.</p>
+            <p>Every proposal has a visible status, a reasoned record, and a path to revision.</p><a className="text-link dark-link" href="/standards">Open the standards catalogue <Arrow /></a>
           </div>
           <div className="proposal-list">
             {proposals.map((proposal) => (
