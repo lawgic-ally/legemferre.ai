@@ -12,7 +12,7 @@ Legem Ferre is a public-interest platform for creating and maintaining voluntary
 - **UI:** semantic HTML and custom CSS for the first prototype; keep the design system accessible and dependency-light.
 - **Data and identity:** defer backend selection until proposal, membership, privacy, and voting rules are specified. The first UI can use static typed data.
 - **Auditability:** version-controlled standard documents, signed releases, and an append-only event record before considering blockchain anchoring.
-- **Hosting:** choose after the first prototype and deployment requirements are clear.
+- **Hosting:** Vercel preview deployment, protected by Vercel sign-in. Production builds are disabled for this project.
 
 ## First release
 
