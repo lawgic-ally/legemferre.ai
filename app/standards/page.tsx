@@ -25,6 +25,7 @@ export default function StandardsPage() {
             <p><strong>Early prototype.</strong> The entries below are illustrative concepts, not live proposals or adopted standards. The platform’s governance and submission process are still being defined.</p>
           </div>
         </div>
+        <div className="catalog-create-row"><div><strong>Have a standard to propose?</strong><span>Start with a structured draft; nothing is published until you submit it.</span></div><a className="button button-primary" href="/proposals/new">Start a proposal <span aria-hidden="true">→</span></a></div>
         <StandardsCatalog />
       </main>
       <SiteFooter />
