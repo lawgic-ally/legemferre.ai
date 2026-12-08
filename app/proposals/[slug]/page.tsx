@@ -82,6 +82,30 @@ export default async function ProposalPage({
                 </ul>
               </div>
             </div>
+            <div className="document-section">
+              <div className="doc-section-index">06</div>
+              <div>
+                <h2>Evidence and sources</h2>
+                <p className="section-intro">A real proposal should cite primary sources, explain how evidence was gathered, and distinguish verified facts from assumptions.</p>
+                <div className="record-empty-state"><strong>No evidence attached</strong><span>This concept has no source bundle yet. Links, publication dates, relevant extracts, and limitations will be recorded here.</span></div>
+              </div>
+            </div>
+            <div className="document-section">
+              <div className="doc-section-index">07</div>
+              <div>
+                <h2>Discussion and objections</h2>
+                <p className="section-intro">Substantive objections should remain visible until answered, withdrawn, or explicitly carried forward.</p>
+                <div className="record-empty-state"><strong>No community discussion</strong><span>Comments, evidence submissions, author responses, and an objection-response matrix will appear here when participation is enabled.</span></div>
+              </div>
+            </div>
+            <div className="document-section">
+              <div className="doc-section-index">08</div>
+              <div>
+                <h2>Independent review</h2>
+                <p className="section-intro">Reviewers should publish their relevant expertise, affiliations, conflicts, findings, and limitations.</p>
+                <div className="record-empty-state"><strong>No review reports</strong><span>No reviewer has assessed this illustrative concept.</span></div>
+              </div>
+            </div>
             <div className="document-section revision-section">
               <div className="doc-section-index">05</div>
               <div>
