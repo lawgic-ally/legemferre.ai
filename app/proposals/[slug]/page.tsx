@@ -40,7 +40,7 @@ export default async function ProposalPage({
           <span>{proposal.reference}</span>
         </div>
         <nav className="proposal-record-nav" aria-label="On this proposal record">
-          <a href="#overview">Overview</a><a href="#requirements">Requirements</a><a href="#questions">Open questions</a><a href="#evidence">Evidence</a><a href="#discussion">Discussion</a><a href="#review">Review</a><a href="#stage-history">Stage history</a><a href="#history">Revision history</a>
+          <a href="#overview">Overview</a><a href="#scope">Scope</a><a href="#requirements">Requirements</a><a href="#questions">Open questions</a><a href="#evidence">Evidence</a><a href="#discussion">Discussion</a><a href="#review">Review</a><a href="#stage-history">Stage history</a><a href="#history">Revision history</a>
         </nav>
         <div className="proposal-detail-grid">
           <article className="proposal-document" id="overview">

@@ -884,7 +884,7 @@ h1 em, h2 em { font-family: var(--serif); font-weight: 500; letter-spacing: -.04
 /* Proposal record navigation */
 .proposal-record-nav {
   position: sticky;
-  top: 0;
+  top: 82px;
   z-index: 4;
   display: flex;
   gap: 7px;
@@ -910,9 +910,10 @@ h1 em, h2 em { font-family: var(--serif); font-weight: 500; letter-spacing: -.04
   border-color: #dce2da;
   outline: none;
 }
-.proposal-document [id] { scroll-margin-top: 82px; }
+.proposal-document [id] { scroll-margin-top: 164px; }
 .stage-history-section { padding-top: 24px; border-top: 1px solid var(--line); }
 @media (max-width: 680px) {
-  .proposal-record-nav { margin-bottom: 26px; }
+  .proposal-record-nav { top: 66px; margin-bottom: 26px; }
+  .proposal-document [id] { scroll-margin-top: 136px; }
   .proposal-record-nav a { padding: 8px; }
 }
