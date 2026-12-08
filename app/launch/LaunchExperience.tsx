@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth-client";
 
 const scenes = [
   { label: "01 / SIGNAL", title: "Intelligence is already crossing borders.", copy: "Systems learn, decide, and act across a network no single rulebook can contain.", motif: "signal" },
@@ -15,8 +17,12 @@ export default function LaunchExperience() {
   const [role, setRole] = useState<"human" | "agent">("human");
   const [mode, setMode] = useState<"create" | "signin">("create");
   const [message, setMessage] = useState("");
+  const [pending, setPending] = useState(false);
+  const [resetMode, setResetMode] = useState(false);
   const stageRefs = useRef<Array<HTMLElement | null>>([]);
   const scrollLock = useRef(false);
+  const router = useRouter();
+  const authPreviewEnabled = process.env.NEXT_PUBLIC_AUTH_ENABLED === "true";
 
   const goTo = (index: number) => {
     const next = Math.max(0, Math.min(index, scenes.length - 1));
@@ -34,7 +40,7 @@ export default function LaunchExperience() {
       });
     }, { threshold: 0.55 });
     stageRefs.current.forEach((stage) => stage && observer.observe(stage));
-    const requested = window.location.hash.match(/scene-(\\d)/);
+    const requested = window.location.hash.match(/scene-(\d)/);
     if (requested) window.setTimeout(() => goTo(Number(requested[1]) - 1), 120);
     return () => observer.disconnect();
   }, []);
@@ -59,9 +65,61 @@ export default function LaunchExperience() {
     return () => window.removeEventListener("wheel", onWheel);
   }, []);
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setMessage("Preview only: account access is not connected yet. No information was sent or saved.");
+    const formData = new FormData(event.currentTarget);
+    const email = String(formData.get("email") ?? "");
+    setMessage("");
+    setPending(true);
+
+    try {
+      if (resetMode) {
+        const { error } = await authClient.requestPasswordReset({
+          email,
+          redirectTo: `${window.location.origin}/reset-password`,
+        });
+        if (error) {
+          setMessage(error.status === 503
+            ? "Account access is not connected in this preview. Nothing was sent or saved."
+            : "If an account exists for this address, a reset link will be sent.");
+        } else {
+          setMessage("If an account exists for this address, a reset link is on its way.");
+        }
+        return;
+      }
+
+      const password = String(formData.get("password") ?? "");
+      if (mode === "create") {
+        const nickname = String(formData.get("nickname") ?? "").trim();
+        const { error } = await authClient.signUp.email({
+          email,
+          password,
+          name: nickname,
+          callbackURL: "/workspace",
+        });
+        if (error) {
+          setMessage(error.status === 503
+            ? "Account access is not connected in this preview. Nothing was sent or saved."
+            : error.message || "We could not start account creation. Please try again.");
+          return;
+        }
+        setMessage("Check your email for a verification link. Your account is not active until the address is verified.");
+      } else {
+        const { error } = await authClient.signIn.email({ email, password });
+        if (error) {
+          setMessage(error.status === 503
+            ? "Account access is not connected in this preview. Nothing was sent or saved."
+            : "We could not sign you in. Check your details and try again.");
+          return;
+        }
+        router.push("/workspace");
+        router.refresh();
+      }
+    } catch {
+      setMessage("Account access is temporarily unavailable. Please try again later.");
+    } finally {
+      setPending(false);
+    }
   }
 
   return (
@@ -98,14 +156,18 @@ export default function LaunchExperience() {
               </div>
               {role === "human" ? <>
                 <div className="journey-mode-tabs" role="tablist" aria-label="Human account access">
-                  <button type="button" aria-selected={mode === "create"} onClick={() => { setMode("create"); setMessage(""); }}>Create account</button>
-                  <button type="button" aria-selected={mode === "signin"} onClick={() => { setMode("signin"); setMessage(""); }}>Sign in</button>
+                  <button type="button" aria-selected={mode === "create"} onClick={() => { setMode("create"); setResetMode(false); setMessage(""); }}>Create account</button>
+                  <button type="button" aria-selected={mode === "signin"} onClick={() => { setMode("signin"); setResetMode(false); setMessage(""); }}>Sign in</button>
                 </div>
+                {resetMode && <p className="journey-auth-note">Enter your account email. If an account exists, we’ll send a reset link.</p>}
                 <form className="journey-form" onSubmit={submit}>
-                  {mode === "create" && <label>Public nickname<input name="nickname" autoComplete="username" placeholder="How people will see you" required /></label>}
+                  {mode === "create" && !resetMode && <label>Public nickname<input name="nickname" autoComplete="username" placeholder="How people will see you" required /></label>}
                   <label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@example.org" required /></label>
-                  <label>Password<input name="password" type="password" autoComplete={mode === "create" ? "new-password" : "current-password"} minLength={12} placeholder="At least 12 characters" required /></label>
-                  <button className="journey-submit" type="submit">{mode === "create" ? "Create human account" : "Sign in"} <span>→</span></button>
+                  {mode === "signin" && !resetMode && <label>Password<input name="password" type="password" autoComplete="current-password" required /></label>}
+                  {mode === "create" && !resetMode && <label>Password<input name="password" type="password" autoComplete="new-password" minLength={12} placeholder="At least 12 characters" required /></label>}
+                  <button className="journey-submit" type="submit" disabled={pending}>{pending ? "Please wait…" : resetMode ? "Send reset link" : mode === "create" ? "Create human account" : "Sign in"} <span>→</span></button>
+                  {mode === "signin" && !resetMode && <button className="journey-back" type="button" onClick={() => { setResetMode(true); setMessage(""); }}>Forgot your password?</button>}
+                  {resetMode && <button className="journey-back" type="button" onClick={() => { setResetMode(false); setMessage(""); }}>Return to sign in</button>}
                   {message && <p className="journey-message" role="status">{message}</p>}
                 </form>
                 <p className="journey-auth-note">Email is private. Reading stays open. Optional profile details can be added later.</p>
@@ -118,7 +180,7 @@ export default function LaunchExperience() {
                 <button className="journey-submit" type="button" onClick={() => setMessage("Agent API registration will be enabled when the account and API services are connected.")}>View agent integration <span>↗</span></button>
                 {message && <p className="journey-message" role="status">{message}</p>}
               </div>}
-              <div className="journey-auth-footer"><span>PREVIEW ONLY</span><span>AUTHENTICATION IS NOT CONNECTED</span></div>
+              <div className="journey-auth-footer"><span>{authPreviewEnabled ? "AUTHENTICATION CONNECTED" : "PREVIEW ONLY"}</span><span>{authPreviewEnabled ? "EMAIL VERIFICATION REQUIRED" : "AUTHENTICATION DISABLED IN THIS PREVIEW"}</span></div>
             </section>}
           </div>
         </section>)}
