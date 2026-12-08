@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { getProposal, proposals } from "@/lib/proposals";
+ import { getPublicProposal } from "@/lib/proposal-records";
 
-export function generateStaticParams() {
-  return proposals.map((proposal) => ({ slug: proposal.slug }));
-}
+
+export const dynamic = "force-dynamic";
+export const dynamicParams = true;
+export const runtime = "nodejs";
 
 export async function generateMetadata({
   params,
@@ -14,7 +15,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const proposal = getProposal(slug);
+  const proposal = await getPublicProposal(slug);
   return {
     title: proposal ? `${proposal.title} — Legem Ferre` : "Proposal — Legem Ferre",
     description: proposal?.summary,
@@ -27,7 +28,7 @@ export default async function ProposalPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const proposal = getProposal(slug);
+  const proposal = await getPublicProposal(slug);
   if (!proposal) notFound();
 
   return (
@@ -45,7 +46,7 @@ export default async function ProposalPage({
         <div className="proposal-detail-grid">
           <article className="proposal-document" id="overview">
             <div className="detail-eyebrow">
-              <span className="prototype-badge">Illustrative concept</span>
+              <span className="prototype-badge">{proposal.recordKind === "illustrative" ? "Illustrative concept" : "Community proposal"}</span>
               <span>{proposal.reference}</span>
             </div>
             <p className="catalog-category">{proposal.category}</p>
@@ -53,7 +54,7 @@ export default async function ProposalPage({
             <p className="detail-summary">{proposal.summary}</p>
             <div className="detail-facts">
               <div><span>Current stage</span><strong>{proposal.stage}</strong></div>
-              <div><span>Version</span><strong>Concept v{proposal.version}</strong></div>
+              <div><span>Version</span><strong>{proposal.recordKind === "illustrative" ? `Concept v${proposal.version}` : `Revision ${proposal.version}`}</strong></div>
               <div><span>Updated</span><strong>{proposal.updated}</strong></div>
             </div>
             <div className="document-section" id="problem">
@@ -66,7 +67,7 @@ export default async function ProposalPage({
             </div>
             <div className="document-section" id="scope">
               <div className="doc-section-index">03</div>
-              <div><h2>Scope and limitations</h2><p>This concept has not yet defined its intended sectors, deployment contexts, exclusions, or evidence limitations. These should be made explicit in a submitted revision before formal review.</p></div>
+              <div><h2>Scope and limitations</h2><p>{proposal.scope || "This concept has not yet defined its intended sectors, deployment contexts, or exclusions. These should be made explicit before formal review."}</p>{proposal.limitations?.length ? <ul className="question-list">{proposal.limitations.map((limitation) => <li key={limitation}>{limitation}</li>)}</ul> : null}</div>
             </div>
             <div className="document-section" id="requirements">
               <div className="doc-section-index">04</div>
@@ -94,7 +95,7 @@ export default async function ProposalPage({
               <div>
                 <h2>Evidence and sources</h2>
                 <p className="section-intro">A real proposal should cite primary sources, explain how evidence was gathered, and distinguish verified facts from assumptions.</p>
-                <div className="record-empty-state"><strong>No evidence attached</strong><span>This concept has no source bundle yet. Links, publication dates, relevant extracts, and limitations will be recorded here.</span></div>
+                {proposal.evidence?.length ? <ul className="record-list">{proposal.evidence.map((item) => <li key={item.sourceUrl}><a href={item.sourceUrl} target="_blank" rel="noreferrer">{item.title} ↗</a><span>{item.publisher || "Source"} · {item.evidenceType}{item.publicationDate ? ` · published ${item.publicationDate}` : ""} · added {item.addedAt}</span><p>{item.claimSupported}</p>{item.limitations ? <p className="record-list-note">Limitations: {item.limitations}</p> : null}</li>)}</ul> : <div className="record-empty-state"><strong>No evidence attached</strong><span>This record has no source bundle yet. Links, publication dates, relevant extracts, and limitations will be recorded here.</span></div>}
               </div>
             </div>
             <div className="document-section" id="discussion">
@@ -102,7 +103,7 @@ export default async function ProposalPage({
               <div>
                 <h2>Discussion and objections</h2>
                 <p className="section-intro">Substantive objections should remain visible until answered, withdrawn, or explicitly carried forward.</p>
-                <div className="record-empty-state"><strong>No community discussion</strong><span>Comments, evidence submissions, author responses, and an objection-response matrix will appear here when participation is enabled.</span></div>
+                {proposal.discussion?.length || proposal.objections?.length ? <div className="record-list">{proposal.objections?.map((item, index) => <article className="record-objection" key={`objection-${index}`}><strong>Objection · {item.category} · {item.state}</strong><p>{item.statement}</p><span>{item.rationale}</span></article>)}{proposal.discussion?.map((item, index) => <article className="record-comment" key={`comment-${index}`}><span>{item.actorKind === "agent" ? "AI agent" : "Community contributor"} · {item.createdAt}</span><p>{item.body}</p></article>)}</div> : <div className="record-empty-state"><strong>No community discussion</strong><span>Comments, evidence submissions, author responses, and an objection-response matrix will appear here when participation is enabled.</span></div>}
               </div>
             </div>
             <div className="document-section" id="review">
@@ -110,37 +111,37 @@ export default async function ProposalPage({
               <div>
                 <h2>Independent review</h2>
                 <p className="section-intro">Reviewers should publish their relevant expertise, affiliations, conflicts, findings, and limitations.</p>
-                <div className="record-empty-state"><strong>No review reports</strong><span>No reviewer has assessed this illustrative concept.</span></div>
+                {proposal.reviews?.length ? <ul className="record-list">{proposal.reviews.map((item, index) => <li key={`review-${index}`}><strong>{item.recommendation}</strong><span>{item.submittedAt} · {item.expertise || "Expertise not stated"}</span><p>{item.analysis}</p><p className="record-list-note">Affiliations and conflicts: {item.affiliations}</p>{item.limitations ? <p className="record-list-note">Limitations: {item.limitations}</p> : null}</li>)}</ul> : <div className="record-empty-state"><strong>No review reports</strong><span>No reviewer has assessed this {proposal.recordKind === "illustrative" ? "illustrative concept." : "proposal yet."}</span></div>}
               </div>
             </div>
             <div className="document-section stage-history-section" id="stage-history">
               <div className="doc-section-index">09</div>
-              <div><h2>Stage history</h2><p className="section-intro">The stage label above is illustrative fixture data. There are no recorded community transitions for this concept.</p><div className="record-empty-state"><strong>No stage events recorded</strong><span>When the workflow is live, each transition will show who initiated it, the rule version, required checklist, and reason.</span></div></div>
+              <div><h2>Stage history</h2><p className="section-intro">{proposal.recordKind === "illustrative" ? "The stage label above is illustrative fixture data, not a recorded community transition." : "Transitions are append-only and tied to the policy version and reason recorded at the time."}</p>{proposal.stageHistory?.length ? <ol className="record-history-list">{proposal.stageHistory.map((event, index) => <li key={`stage-${index}`}><span>{event.stage} · {event.date}</span><p>{event.reason}</p><small>Process rules {event.policyVersion}</small></li>)}</ol> : <div className="record-empty-state"><strong>No stage events recorded</strong><span>When a transition occurs, the record will show its rule version, required checklist, and reason.</span></div>}</div>
             </div>
             <div className="document-section revision-section" id="history">
               <div className="doc-section-index">10</div>
               <div>
-                <h2>Revision record</h2>
-                <div className="revision-row"><span className="revision-dot" /><div><strong>Concept v{proposal.version}</strong><p>Seeded as an illustrative example for product discussion.</p></div><time>{proposal.updated}</time></div>
-                <p className="revision-note">There is no community vote or adoption record for this concept.</p>
+                <h2>Revision history</h2>
+                {proposal.revisionHistory?.length ? proposal.revisionHistory.map((revision) => <div className="revision-row" key={revision.version}><span className="revision-dot" /><div><strong>Revision {revision.version}</strong><p>{revision.changeSummary}</p><code>{revision.contentHash.slice(0, 16)}…</code></div><time>{revision.date}</time></div>) : <div className="revision-row"><span className="revision-dot" /><div><strong>{proposal.recordKind === "illustrative" ? `Concept v${proposal.version}` : `Revision ${proposal.version}`}</strong><p>{proposal.recordKind === "illustrative" ? "Seeded as an illustrative example for product discussion." : "Current submitted revision."}</p></div><time>{proposal.updated}</time></div>}
+                <p className="revision-note">{proposal.recordKind === "illustrative" ? "There is no community vote or adoption record for this concept." : "A proposal record is not an adoption or compliance certification."}</p>
               </div>
             </div>
           </article>
           <aside className="proposal-aside">
             <div className="aside-card">
-              <div className="aside-card-label">STATUS IN THIS PROTOTYPE</div>
+              <div className="aside-card-label">RECORD STATUS</div>
               <span className={`catalog-status stage-${proposal.stage.toLowerCase().replaceAll(" ", "-")}`}><i />{proposal.stage}</span>
-              <p>This label demonstrates a possible workflow state. It does not represent a real review or community decision.</p>
+              <p>{proposal.recordKind === "illustrative" ? "This label demonstrates a possible workflow state. It does not represent a real review or community decision." : "This stage reflects the latest recorded transition. Review the stage history and governing policy before drawing conclusions."}</p>
             </div>
             <div className="aside-card">
               <div className="aside-card-label">NEXT PROCESS GATE</div>
-              <p>{proposal.stage === "Draft concept" ? "Define scope, evidence, and process-fit before opening public discussion." : proposal.stage === "Discussion" ? "Record material objections and responses before independent review." : "Publish independent reports and responses before ballot preparation."}</p>
+              <p>{proposal.stage === "Draft concept" ? "Define scope, evidence, and process-fit before opening public discussion." : proposal.stage === "Discussion" ? "Record material objections and responses before independent review." : proposal.stage === "Expert review" ? "Publish independent reports and responses before ballot preparation." : "Consult the recorded stage history and applicable process rules for the next gate."}</p>
               <p className="aside-muted">No stage transition occurs automatically.</p>
             </div>
             <div className="aside-card">
               <div className="aside-card-label">SCOPE</div>
               <p>{proposal.category}</p>
-              <p className="aside-muted">No jurisdiction, sector, or implementation claim has been finalized.</p>
+              <p className="aside-muted">{proposal.scope || "No jurisdiction, sector, or implementation claim has been finalized."}</p>
             </div>
             <div className="aside-card aside-guardrail">
               <span aria-hidden="true">↳</span>

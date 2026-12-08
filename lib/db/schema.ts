@@ -72,4 +72,4 @@ export const verification = pgTable(
 );
 
 export const authSchema = { user, session, account, verification };
-export { proposalSchema } from "@/lib/db/proposal-schema";
+export * from "./proposal-schema";

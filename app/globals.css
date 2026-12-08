@@ -918,3 +918,32 @@ h1 em, h2 em { font-family: var(--serif); font-weight: 500; letter-spacing: -.04
   .proposal-document [id] { scroll-margin-top: 136px; }
   .proposal-record-nav a { padding: 8px; }
 }
+
+
+/* Data-backed proposal record entries */
+.record-list { list-style: none; margin: 15px 0 0; padding: 0; }
+.record-list > li,
+.record-comment,
+.record-objection { border-top: 1px solid #e0e5df; padding: 14px 0; }
+.record-list > li > a { color: var(--green); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.record-list > li > strong,
+.record-list > li > span,
+.record-comment > span,
+.record-objection > strong { display: block; }
+.record-list > li > span,
+.record-comment > span { margin-top: 5px; color: #89958d; font: 9px var(--mono); }
+.record-list > li > p,
+.record-comment > p,
+.record-objection > p { margin: 9px 0 0; color: #5e6d64; font-size: 12px; line-height: 1.7; }
+.record-list > li > p.record-list-note,
+.record-objection > span { color: #849087; font-size: 11px; line-height: 1.6; }
+.record-objection { background: #f7f5ef; padding: 14px; margin: 12px 0; }
+.record-objection > strong { color: #766345; font: 9px var(--mono); text-transform: uppercase; }
+.record-history-list { list-style: none; margin: 14px 0 0; padding: 0 0 0 12px; border-left: 1px solid #d5ded5; }
+.record-history-list li { position: relative; padding: 0 0 20px 14px; }
+.record-history-list li:last-child { padding-bottom: 0; }
+.record-history-list li::before { content: ""; position: absolute; width: 7px; height: 7px; left: -16px; top: 4px; border-radius: 50%; background: #6d9c7e; }
+.record-history-list li > span { color: #42594a; font: 9px var(--mono); }
+.record-history-list li > p { margin-top: 6px; }
+.record-history-list li > small { display: block; margin-top: 5px; color: #89958d; font: 9px var(--mono); }
+.revision-row code { display: inline-block; margin-top: 5px; color: #89958d; font: 9px var(--mono); }

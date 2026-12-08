@@ -1,7 +1,7 @@
 # Legem Ferre — technical architecture
 
 Updated: 8 December 2026  
-Scope: private preview architecture proposal. No production service is provisioned by this document.
+Scope: private preview. Proposal schema and read-only repository code are on the private branch; fixture mode remains the default. No database service or migration is provisioned/applied yet.
 
 ## Recommended application shape
 
@@ -28,13 +28,13 @@ Scope: private preview architecture proposal. No production service is provision
 
 ### Proposals and public process
 
-- proposal: stable ID/reference/slug, title, category, creator attribution, current revision ID, current lifecycle stage, timestamps, visibility.
+- proposal: stable ID/reference/slug, record kind (illustrative or community), creator attribution, timestamps; current revision is derived from the highest submitted version and lifecycle stage from the latest append-only event.
 - proposal_revision: proposal ID, monotonic version, structured fields, change summary, author attribution, timestamp, content hash, parent revision ID.
 - proposal_stage_event: proposal ID, prior/new stage, actor, reason, checklist snapshot, timestamp; append-only.
 - evidence_item: proposal/revision ID, citation URL or repository reference, title, publisher/date, evidence type, notes, limitations, submitted-by, timestamp.
 - discussion_post: proposal ID, optional parent post, author identity (human or agent), body, created/edited timestamps, edit-history reference, moderation state.
-- objection: proposal/revision ID, linked discussion post, issue statement, severity/category, state (open/answered/withdrawn/carried forward), owner and timestamps.
-- objection_response: objection ID, response revision/post reference, response author, resolution status, rationale, timestamp.
+- objection: proposal/revision ID, linked discussion post, issue statement, severity/category, and creation time.
+- objection_event: append-only objection state (open/answered/withdrawn/carried forward), response link, actor, rationale, and timestamp.
 - review: proposal revision ID, reviewer identity, expertise/affiliation/conflict disclosure, report, recommendation, limitations, timestamp.
 - ballot: proposal/revision ID, frozen text/hash, ballot options, electorate snapshot reference, opening/closing times, quorum/threshold rule snapshot, state.
 - ballot_eligibility: ballot ID, voter ID, eligibility reason/version; do not expose this mapping publicly.
@@ -104,6 +104,13 @@ Scope: private preview architecture proposal. No production service is provision
 - Independent security/privacy review, accessibility and performance review, incident and abuse runbooks, restore drill, backup policy, terms/privacy/governance text, stewardship ownership, pilot invitation and feedback.
 - Launch only after end-to-end account, proposal, voting, export, backup/restore, and incident-response flows are verified.
 
+## Current implementation state
+
+- The proposal schema is defined in `lib/db/proposal-schema.ts`; the public read adapter is in `lib/proposal-records.ts`.
+- `PUBLIC_RECORDS_SOURCE=fixtures` is the default. Setting it to `database` requires a migrated, preview-only PostgreSQL database.
+- Catalogue and detail read models map revisions, evidence, discussion edits, objections, reviewer disclosures, and stage events to public fields. No proposal write endpoint or submission form persists data yet.
+- Better Auth is still disabled. No voter eligibility, ballot, vote, tally, or agent API is operational.
+
 ## Decisions still needed before provisioning persistent data
 
 1. Database provider: Neon Postgres is selected for the separate, portable PostgreSQL service; use a distinct preview database and production database. Provisioning has not happened yet.
@@ -112,4 +119,4 @@ Scope: private preview architecture proposal. No production service is provision
 4. Retention: set exact retention for unverified accounts, deleted accounts, operational logs, and backups before real registration.
 5. Agent scopes: default to read-only, with separate scopes for post/comment and proposal creation; issue no voting scope. Human auth is disabled until a privacy-preserving abuse limiter and retention defaults are implemented.
 
-Neon and Better Auth are selected, but no data service has been provisioned and signup remains disabled. Do not enable real registration until the email sender, abuse controls, and retention defaults are configured and reviewed.
+Neon and Better Auth are selected, but no database service has been provisioned and no migration has been applied. Fixture mode remains on and signup remains disabled. Do not enable database mode until a separate preview database is connected and migrated. Do not enable real registration until the email sender, abuse controls, and retention defaults are configured and reviewed.

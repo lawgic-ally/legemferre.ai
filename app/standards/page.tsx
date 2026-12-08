@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import StandardsCatalog from "./StandardsCatalog";
+import { getPublicProposals } from "@/lib/proposal-records";
 
 export const metadata: Metadata = {
   title: "Standards catalogue — Legem Ferre",
   description: "Explore prototype proposal concepts and the topics they address.",
 };
 
-export default function StandardsPage() {
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
+export default async function StandardsPage() {
+  const proposals = await getPublicProposals();
   return (
     <>
       <SiteHeader />
@@ -22,11 +27,11 @@ export default function StandardsPage() {
           </p>
           <div className="prototype-notice">
             <span className="notice-mark">i</span>
-            <p><strong>Early prototype.</strong> The entries below are illustrative concepts, not live proposals or adopted standards. The platform’s governance and submission process are still being defined.</p>
+            <p><strong>Early prototype.</strong> Each record is labeled as an illustrative concept or a community proposal. A proposal is not an adopted standard unless its release record says so. The governance and submission process are still being defined.</p>
           </div>
         </div>
         <div className="catalog-create-row"><div><strong>Have a standard to propose?</strong><span>Start with a structured draft; nothing is published until you submit it.</span></div><a className="button button-primary" href="/proposals/new">Start a proposal <span aria-hidden="true">→</span></a></div>
-        <StandardsCatalog />
+        <StandardsCatalog proposals={proposals} />
       </main>
       <SiteFooter />
     </>

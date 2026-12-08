@@ -1,6 +1,15 @@
-export type ProposalStage = "Draft concept" | "Discussion" | "Expert review";
+export type ProposalStage = string;
+export type ProposalRecordKind = "illustrative" | "community";
+
+export type ProposalEvidenceRecord = { title: string; sourceUrl: string; publisher?: string | null; evidenceType: string; claimSupported: string; publicationDate?: string | null; limitations?: string | null; addedAt: string };
+export type ProposalDiscussionRecord = { body: string; actorKind: string; createdAt: string };
+export type ProposalObjectionRecord = { statement: string; category: string; state: string; rationale: string };
+export type ProposalReviewRecord = { recommendation: string; analysis: string; limitations?: string | null; expertise?: string | null; affiliations: string; submittedAt: string };
+export type ProposalStageRecord = { stage: string; date: string; reason: string; policyVersion: string };
+export type ProposalRevisionRecord = { version: string; date: string; changeSummary: string; contentHash: string };
 
 export type Proposal = {
+  recordKind: ProposalRecordKind;
   slug: string;
   reference: string;
   category: string;
@@ -11,6 +20,14 @@ export type Proposal = {
   version: string;
   problem: string;
   direction: string;
+  scope?: string;
+  limitations?: string[];
+  evidence?: ProposalEvidenceRecord[];
+  discussion?: ProposalDiscussionRecord[];
+  objections?: ProposalObjectionRecord[];
+  reviews?: ProposalReviewRecord[];
+  stageHistory?: ProposalStageRecord[];
+  revisionHistory?: ProposalRevisionRecord[];
   requirements: string[];
   questions: string[];
 };
@@ -19,6 +36,7 @@ export const proposals: Proposal[] = [
   {
     slug: "incident-reporting-for-ai-systems",
     reference: "LF-P-001",
+    recordKind: "illustrative",
     category: "Safety practice",
     title: "Incident reporting for deployed AI systems",
     summary: "A common baseline for recording, escalating, and learning from material AI incidents.",
@@ -41,6 +59,7 @@ export const proposals: Proposal[] = [
   {
     slug: "notice-for-ai-assisted-high-impact-decisions",
     reference: "LF-P-002",
+    recordKind: "illustrative",
     category: "Human agency",
     title: "Meaningful notice in high-impact decisions",
     summary: "What people should be told when an AI system materially shapes a consequential decision.",
@@ -63,6 +82,7 @@ export const proposals: Proposal[] = [
   {
     slug: "security-baseline-for-ai-agents",
     reference: "LF-P-003",
+    recordKind: "illustrative",
     category: "Security",
     title: "Secure release practices for AI agents",
     summary: "Proposed controls for testing permissions, tool access, and rollback before deployment.",
@@ -85,6 +105,7 @@ export const proposals: Proposal[] = [
   {
     slug: "agent-identity-operator-accountability",
     reference: "LF-P-004",
+    recordKind: "illustrative",
     category: "Accountability",
     title: "Agent identity and operator accountability",
     summary: "A discussion concept for exposing agent version, operator, tool scope, and principle commitment history.",

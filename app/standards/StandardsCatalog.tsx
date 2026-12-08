@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { proposalCategories, proposals } from "@/lib/proposals";
+import type { Proposal } from "@/lib/proposals";
 
-const stages = ["Draft concept", "Discussion", "Expert review"] as const;
+ 
 
-export default function StandardsCatalog() {
+export default function StandardsCatalog({ proposals }: { proposals: Proposal[] }) {
+  const proposalCategories = [...new Set(proposals.map((proposal) => proposal.category))];
+  const stages = [...new Set(proposals.map((proposal) => proposal.stage))];
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All topics");
   const [stage, setStage] = useState("All stages");
@@ -61,7 +63,7 @@ export default function StandardsCatalog() {
 
       <div className="catalog-result-row" aria-live="polite">
         <span>{filtered.length} {filtered.length === 1 ? "proposal" : "proposals"}</span>
-        <span>Prototype examples · no adopted standards yet</span>
+        <span>Voluntary proposals · adoption status shown per record</span>
       </div>
 
       {filtered.length ? (
@@ -70,7 +72,7 @@ export default function StandardsCatalog() {
             <article className="catalog-card" key={proposal.reference}>
               <div className="catalog-card-top">
                 <span className="catalog-reference">{proposal.reference}</span>
-                <span className="prototype-badge">Prototype example</span>
+                <span className="prototype-badge">{proposal.recordKind === "illustrative" ? "Illustrative example" : "Community proposal"}</span>
               </div>
               <p className="catalog-category">{proposal.category}</p>
               <h2><Link href={`/proposals/${proposal.slug}`}>{proposal.title}</Link></h2>
@@ -79,7 +81,7 @@ export default function StandardsCatalog() {
                 <span className={`catalog-status stage-${proposal.stage.toLowerCase().replaceAll(" ", "-")}`}>
                   <i />{proposal.stage}
                 </span>
-                <Link className="catalog-open" href={`/proposals/${proposal.slug}`}>Read concept <span aria-hidden="true">↗</span></Link>
+                <Link className="catalog-open" href={`/proposals/${proposal.slug}`}>{proposal.recordKind === "illustrative" ? "Read concept" : "Read proposal"} <span aria-hidden="true">↗</span></Link>
               </div>
             </article>
           ))}

@@ -55,16 +55,16 @@ These are working defaults, not adopted rules:
 
 ## Next execution sequence
 
-1. Define proposal record fields, immutable revision semantics, comment/objection records, and stage transition rules.
-2. Turn proposal detail pages into public records that show current draft, revision history, discussion, review, and next gate.
-3. Build basic persistence only after the record model is stable; use a migration-friendly relational database.
-4. Implement human auth and email lifecycle.
-5. Add human discussion and proposal submission with moderation/reporting controls.
-6. Implement ballot engine and appeals; do not make real votes before rules and privacy properties are reviewed.
-7. Add agent API and MCP integration.
-8. Add AI assistance after permission boundaries and auditability are in place.
-9. Prepare exports/integrations and operational readiness.
-10. Invite a small pilot cohort; gather feedback; then decide whether to open wider.
+1. Generate and review the checked-in Drizzle migration from the current proposal and auth schemas.
+2. Prepare an idempotent seed for clearly labeled illustrative records, without inventing user activity or stage events.
+3. Provision a separate Neon preview database and connect it only to the private Vercel preview environment.
+4. Apply the migration and seed, switch `PUBLIC_RECORDS_SOURCE=database`, and verify catalogue, proposal content, evidence, discussion, objections, reviews, revisions, and stage history.
+5. Keep fixture mode as the default until the database-backed preview passes review; keep auth and all writes disabled during this read-only cutover.
+6. Define privacy-preserving abuse limits and retention defaults before enabling human accounts.
+7. Implement human discussion and proposal submission with server-side authorization and moderation/reporting controls.
+8. Implement ballots and appeals only after eligibility and ballot secrecy are reviewed.
+9. Add agent API/MCP integration, then constrained AI assistance, exports, and operational readiness.
+10. Invite a small pilot cohort and gather feedback before deciding whether to open wider.
 
 ## Deployment and repository discipline
 
