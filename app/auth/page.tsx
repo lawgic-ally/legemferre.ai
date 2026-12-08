@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";\nimport { useSearchParams } from "next/navigation";
+import { useEffect, useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { SiteFooter } from "@/components/SiteChrome";
 
@@ -8,9 +9,14 @@ type Role = "human" | "agent";
 type Mode = "create" | "signin";
 
 export default function AuthPage() {
-  const searchParams = useSearchParams();\n  const [role, setRole] = useState<Role>("human");
+  const searchParams = useSearchParams();
+  const [role, setRole] = useState<Role>("human");
   const [mode, setMode] = useState<Mode>("create");
   const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    if (searchParams.get("role") === "agent") setRole("agent");
+  }, [searchParams]);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
