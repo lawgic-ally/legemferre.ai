@@ -129,28 +129,28 @@ export default function GovernancePage() {
         <section className="governance-section governance-eligibility-section" aria-labelledby="eligibility-title">
           <div className="governance-section-heading">
             <div className="section-label"><span>03</span> PROPOSED PILOT ELIGIBILITY</div>
-            <h2 id="eligibility-title">Open participation.<br /><em>A defined ballot roll.</em></h2>
-            <p>Keep reading, commenting, and submitting evidence open to everyone. For a pilot ballot, use clear non-financial participation criteria without requiring a profession, employer, nationality, or public legal name.</p>
+            <h2 id="eligibility-title">Minimal-data accounts.<br /><em>Equal standing.</em></h2>
+            <p>The whole platform stays viewable without an account. A pseudonymous account is required to propose, discuss, or vote. No real name, email, phone, ID, employer, nationality, or professional credential is required; expertise informs discussion, not voting weight.</p>
           </div>
           <div className="governance-eligibility-grid">
             <article>
-              <span className="governance-card-index">01 / JOIN</span>
-              <h3>Private account, public pseudonym</h3>
-              <p>Use a verified contact method and a public pseudonym. Confirm the code of conduct, one-account-per-person commitment, and relevant conflict disclosures. Do not publish contact details.</p>
+              <span className="governance-card-index">01 / SIGN IN</span>
+              <h3>Nickname and password by default</h3>
+              <p>Create a public nickname and password; store a password verifier, never the password itself. Do not require email, phone, legal name, identity document, or professional credentials. Explain that account recovery without a contact address needs a separate recovery method.</p>
             </article>
             <article>
-              <span className="governance-card-index">02 / PARTICIPATE</span>
-              <h3>Take part before the ballot</h3>
-              <p>Be active in the proposal discussion for at least 30 days and make one substantive contribution: a comment, evidence submission, or review. Publish the standard for what counts and offer accessible ways to participate.</p>
+              <span className="governance-card-index">02 / OPTIONAL</span>
+              <h3>Wallet sign-in, never required</h3>
+              <p>Offer wallet signature login as an alternative for people who prefer it. A signature should prove control of the wallet without moving funds. Explain that wallet addresses are public and linkable; they never add voting power.</p>
             </article>
             <article>
-              <span className="governance-card-index">03 / SNAPSHOT</span>
-              <h3>Freeze the roll in advance</h3>
-              <p>Publish the eligibility count and freeze the voter roll 14 days before voting opens. Provide a confidential route to challenge an eligibility decision, with an appeal before the ballot starts.</p>
+              <span className="governance-card-index">03 / BALLOT</span>
+              <h3>One account, one vote</h3>
+              <p>Any account created before the ballot opens can vote under the same rules. No waiting period, expertise test, token, or stake. Freeze the roll when voting opens and publish the eligible count, not a list of private account details.</p>
             </article>
           </div>
           <div className="governance-eligibility-note">
-            <strong>Privacy and Sybil-resistance trade-off:</strong> a verified contact, waiting period, and human review can deter casual duplicate accounts, but cannot prove one person has only one account. For the first pilot, avoid government-ID collection, biometrics, or public identity checks; describe the limit honestly and provide a confidential challenge process. Decide separately whether a stronger, privacy-preserving uniqueness credential is necessary.
+            <strong>Data minimisation, honestly stated:</strong> this design avoids asking for contact details or identity documents, but cannot promise zero personal data. Nicknames, password verifiers, wallet addresses, public contributions, and security logs may still identify or be linkable to someone. Minimise and set retention limits for security logs, avoid advertising analytics, and keep ballot choices separate from public account identity. One account, one vote gives equal account weight, but without identity checks it cannot guarantee one vote per human. Use transparent anti-abuse rules and an appeal route; never sell or transfer voting power.
           </div>
         </section>
 
@@ -199,14 +199,14 @@ export default function GovernancePage() {
           <div className="governance-section-heading">
             <div className="section-label"><span>06</span> QUESTIONS FOR THE PILOT</div>
             <h2 id="open-questions-title">Some safeguards still need<br /><em>community input.</em></h2>
-            <p>The voter model, quorum, and threshold above are proposed for discussion. Before a real pilot, participants still need to decide the assurance level, appeals, and practical timelines. Voting power should not be bought or transferred.</p>
+            <p>The low-data account model, quorum, and threshold above are proposals for discussion. Before a real pilot, participants still need to define account recovery, anti-abuse review, appeals, and practical timelines. Voting power should not be bought or transferred.</p>
           </div>
           <div className="governance-open-grid">
             <article>
               <span>DECISION 01</span>
-              <h3>How much identity assurance is enough?</h3>
-              <p>Decide whether the low-data pilot checks above are proportionate, or whether stronger proof of uniqueness is necessary. Set a privacy and appeal standard before selecting any credential provider.</p>
-              <b>OPEN · TO DECIDE BEFORE THE PILOT</b>
+              <h3>How should account recovery work?</h3>
+              <p>Choose a recovery code, passkey, or other user-held method that does not require collecting email or identity documents. Define a fair process for compromised accounts without exposing ballot choices.</p>
+              <b>OPEN · TO DESIGN BEFORE THE PILOT</b>
             </article>
             <article>
               <span>DECISION 02</span>
