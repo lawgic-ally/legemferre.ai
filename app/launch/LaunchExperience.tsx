@@ -34,12 +34,14 @@ export default function LaunchExperience() {
       });
     }, { threshold: 0.55 });
     stageRefs.current.forEach((stage) => stage && observer.observe(stage));
+    const requested = window.location.hash.match(/scene-(\\d)/);
+    if (requested) window.setTimeout(() => goTo(Number(requested[1]) - 1), 120);
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") window.location.href = "/";
+      if (event.key === "Escape") window.location.href = "/launch#scene-1";
       if (event.key === "ArrowDown" && scene < scenes.length - 1) goTo(scene + 1);
       if (event.key === "ArrowUp" && scene > 0) goTo(scene - 1);
     };
@@ -73,13 +75,13 @@ export default function LaunchExperience() {
       </div>
       <header className="journey-header">
         <Link href="/" className="launch-wordmark"><span className="launch-logo">LF</span> LEGEM <em>FERRE</em></Link>
-        <div className="journey-header-right"><span>AN OPEN, INTERACTIVE INTRODUCTION</span><Link href="/workspace">Skip to public workspace ↗</Link></div>
+        <div className="journey-header-right"><span>AN OPEN, INTERACTIVE INTRODUCTION</span><Link href="/launch#scene-4">Go straight to access ↗</Link></div>
       </header>
       <nav className="journey-nav" aria-label="Intro scenes">
         {scenes.map((item, index) => <button key={item.label} aria-label={`Go to ${item.label}`} aria-current={scene === index ? "step" : undefined} onClick={() => goTo(index)}><span>{item.label}</span><i /></button>)}
       </nav>
       <div className="journey-scroll" aria-label="Legem Ferre introduction">
-        {scenes.map((item, index) => <section className={`journey-scene journey-scene-${index + 1}`} key={item.label} data-scene={index} ref={(el) => { stageRefs.current[index] = el; }}>
+        {scenes.map((item, index) => <section className={`journey-scene journey-scene-${index + 1}`} key={item.label} data-scene={index} id={`scene-${index + 1}`} ref={(el) => { stageRefs.current[index] = el; }}>
           <div className="journey-scene-inner">
             <div className="journey-scene-copy">
               <div className="journey-kicker"><span />{item.label}</div>
