@@ -18,11 +18,11 @@ const nextGate: Record<string, string> = {
   "LF-P-004": "Define agent identity, operator role, and intended scope",
 };
 
-const stageMap = {
+const stageMap: Record<string, string> = {
   "Draft concept": "submit",
   "Discussion": "discuss",
   "Expert review": "review",
-} as const;
+};
 
 const records = proposals.map((proposal) => ({
   slug: proposal.slug,
