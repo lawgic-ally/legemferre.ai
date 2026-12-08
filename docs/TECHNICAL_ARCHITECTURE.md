@@ -108,6 +108,7 @@ Scope: private preview. Proposal schema, read-only repository code, versioned pu
 
 - The proposal schema is defined in `lib/db/proposal-schema.ts`; the public read adapter is in `lib/proposal-records.ts`.
 - A generated initial migration and schema snapshot are checked in under `drizzle/`; see `docs/DATABASE_MIGRATION.md`. The migration has not been applied.
+- Dependency security findings and the remediated esbuild advisory are documented in `docs/SECURITY.md`; the current lockfile audit reports zero vulnerabilities.
 - Read-only catalogue and record endpoints are available under `/api/v1/proposals`; see `docs/PUBLIC_API.md`.
 - `PUBLIC_RECORDS_SOURCE=fixtures` is the default. Setting it to `database` requires a migrated, preview-only PostgreSQL database.
 - Catalogue and detail read models map revisions, evidence, discussion edits, objections, reviewer disclosures, and stage events to public fields. No proposal write endpoint or submission form persists data yet.

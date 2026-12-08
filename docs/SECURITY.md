@@ -1,0 +1,24 @@
+# Dependency security notes
+
+Updated: 8 December 2026
+
+## Current status
+
+The dependency audit on the private preview branch reports **zero known vulnerabilities** with the checked-in lockfile. Re-run `npm audit` after dependency changes and before enabling accounts or writes.
+
+## Remediated: esbuild development server advisory
+
+- Advisory: [GHSA-67mh-4wv8-2f99](https://github.com/advisories/GHSA-67mh-4wv8-2f99).
+- Affected versions: esbuild `<=0.24.2`; patched from `0.25.0`.
+- Root cause in this dependency tree: Drizzle Kit uses the deprecated `@esbuild-kit/esm-loader`, whose `@esbuild-kit/core-utils` dependency requests esbuild `~0.18.20`.
+- Remedy: `package.json` overrides esbuild only under `@esbuild-kit/core-utils` to `^0.25.0`. The lockfile resolves that edge to `0.25.12`; other consumers retain their own compatible esbuild versions.
+- Verification: the lockfile install reports zero vulnerabilities; the migration generator, TypeScript check, and production build must all pass before this override is kept.
+
+Keep the override until Drizzle Kit removes the legacy loader or the dependency chain otherwise resolves to a patched esbuild. Reassess it when upgrading Drizzle Kit; do not remove it solely because the package is marked development tooling.
+
+## Security review cadence
+
+- Run `npm audit` when dependencies or lockfiles change.
+- Review advisories for direct and transitive dependencies; distinguish development-only impact, but still patch reachable affected code where a compatible fix exists.
+- Prefer the smallest tested remediation. Avoid broad forced upgrades that change unrelated dependency majors.
+- Keep all builds and databases separate from the independent app at `localhost:4173`.
