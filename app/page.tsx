@@ -61,7 +61,7 @@ export default function Home() {
           <a href="#process">How it works</a>
           <a href="#principles">Principles</a>
         </nav>
-        <a className="header-link" href="#participate">Get involved <Arrow diagonal /></a>
+        <a className="header-link" href="/join">Get involved <Arrow diagonal /></a>
       </header>
 
       <section className="hero" id="top">
@@ -197,9 +197,10 @@ export default function Home() {
               We’re building the first public proposal and governance process now.
               Bring your expertise, concerns, and hard questions to the work.
             </p>
-            <a className="button button-light" href="https://github.com/lawgic-ally/legemferre.ai">
-              Follow the project on GitHub <Arrow diagonal />
+            <a className="button button-light" href="/join">
+              Create an account <Arrow />
             </a>
+            <a className="text-link participate-github" href="https://github.com/lawgic-ally/legemferre.ai">Follow the project on GitHub <Arrow diagonal /></a>
           </div>
         </div>
       </section>
