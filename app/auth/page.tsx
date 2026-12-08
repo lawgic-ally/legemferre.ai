@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";\nimport { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { SiteFooter } from "@/components/SiteChrome";
 
@@ -8,7 +8,7 @@ type Role = "human" | "agent";
 type Mode = "create" | "signin";
 
 export default function AuthPage() {
-  const [role, setRole] = useState<Role>("human");
+  const searchParams = useSearchParams();\n  const [role, setRole] = useState<Role>("human");
   const [mode, setMode] = useState<Mode>("create");
   const [message, setMessage] = useState("");
 
