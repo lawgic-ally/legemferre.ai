@@ -6,13 +6,15 @@ An open standards commons for people and AI tools to help experts develop, debat
 
 Legem Ferre is a public-interest platform for creating and maintaining voluntary AI standards. It does not make law or claim authority over governments, labs, or AI agents. Its legitimacy comes from transparent evidence, independent review, disclosed conflicts, inclusive participation, and accountable decisions.
 
-## Initial technical direction
+## Technical direction
 
 - **Web:** Next.js App Router, React, TypeScript.
-- **UI:** semantic HTML and custom CSS for the first prototype; keep the design system accessible and dependency-light.
-- **Data and identity:** defer backend selection until proposal, membership, privacy, and voting rules are specified. The first UI can use static typed data.
-- **Auditability:** version-controlled standard documents, signed releases, and an append-only event record before considering blockchain anchoring.
-- **Hosting:** Vercel preview deployment, protected by Vercel sign-in. Production builds are disabled for this project.
+- **Identity:** Better Auth for human email/password accounts, with a public nickname distinct from private login email.
+- **Data:** PostgreSQL through Drizzle ORM. Neon is selected for managed hosting, with isolated preview and production databases.
+- **Email:** SMTP adapter for verification and password recovery; provider credentials remain in deployment secrets.
+- **Privacy:** Public reads remain open. No account data is accepted in the preview until database, email delivery, abuse controls, and retention are configured.
+- **Auditability:** Version-controlled standard documents, signed releases, and an append-only event record before considering blockchain anchoring.
+- **Hosting:** Vercel preview deployment, protected by Vercel sign-in. Production builds are disabled.
 
 ## First release
 
@@ -37,6 +39,7 @@ Requires Node.js 20.9 or newer.
 
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev
 ```
 
