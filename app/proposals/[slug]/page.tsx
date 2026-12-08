@@ -39,8 +39,11 @@ export default async function ProposalPage({
           <Link href="/standards">Standards</Link><span>/</span>
           <span>{proposal.reference}</span>
         </div>
+        <nav className="proposal-record-nav" aria-label="On this proposal record">
+          <a href="#overview">Overview</a><a href="#requirements">Requirements</a><a href="#questions">Open questions</a><a href="#evidence">Evidence</a><a href="#discussion">Discussion</a><a href="#review">Review</a><a href="#stage-history">Stage history</a><a href="#history">Revision history</a>
+        </nav>
         <div className="proposal-detail-grid">
-          <article className="proposal-document">
+          <article className="proposal-document" id="overview">
             <div className="detail-eyebrow">
               <span className="prototype-badge">Illustrative concept</span>
               <span>{proposal.reference}</span>
@@ -53,16 +56,20 @@ export default async function ProposalPage({
               <div><span>Version</span><strong>Concept v{proposal.version}</strong></div>
               <div><span>Updated</span><strong>{proposal.updated}</strong></div>
             </div>
-            <div className="document-section">
+            <div className="document-section" id="problem">
               <div className="doc-section-index">01</div>
               <div><h2>The problem</h2><p>{proposal.problem}</p></div>
             </div>
-            <div className="document-section">
+            <div className="document-section" id="direction">
               <div className="doc-section-index">02</div>
               <div><h2>Possible direction</h2><p>{proposal.direction}</p></div>
             </div>
-            <div className="document-section">
+            <div className="document-section" id="scope">
               <div className="doc-section-index">03</div>
+              <div><h2>Scope and limitations</h2><p>This concept has not yet defined its intended sectors, deployment contexts, exclusions, or evidence limitations. These should be made explicit in a submitted revision before formal review.</p></div>
+            </div>
+            <div className="document-section" id="requirements">
+              <div className="doc-section-index">04</div>
               <div>
                 <h2>Illustrative requirements</h2>
                 <p className="section-intro">These are discussion prompts, not adopted obligations.</p>
@@ -73,8 +80,8 @@ export default async function ProposalPage({
                 </ol>
               </div>
             </div>
-            <div className="document-section">
-              <div className="doc-section-index">04</div>
+            <div className="document-section" id="questions">
+              <div className="doc-section-index">05</div>
               <div>
                 <h2>Questions to resolve</h2>
                 <ul className="question-list">
@@ -82,32 +89,36 @@ export default async function ProposalPage({
                 </ul>
               </div>
             </div>
-            <div className="document-section">
-              <div className="doc-section-index">05</div>
+            <div className="document-section" id="evidence">
+              <div className="doc-section-index">06</div>
               <div>
                 <h2>Evidence and sources</h2>
                 <p className="section-intro">A real proposal should cite primary sources, explain how evidence was gathered, and distinguish verified facts from assumptions.</p>
                 <div className="record-empty-state"><strong>No evidence attached</strong><span>This concept has no source bundle yet. Links, publication dates, relevant extracts, and limitations will be recorded here.</span></div>
               </div>
             </div>
-            <div className="document-section">
-              <div className="doc-section-index">06</div>
+            <div className="document-section" id="discussion">
+              <div className="doc-section-index">07</div>
               <div>
                 <h2>Discussion and objections</h2>
                 <p className="section-intro">Substantive objections should remain visible until answered, withdrawn, or explicitly carried forward.</p>
                 <div className="record-empty-state"><strong>No community discussion</strong><span>Comments, evidence submissions, author responses, and an objection-response matrix will appear here when participation is enabled.</span></div>
               </div>
             </div>
-            <div className="document-section">
-              <div className="doc-section-index">07</div>
+            <div className="document-section" id="review">
+              <div className="doc-section-index">08</div>
               <div>
                 <h2>Independent review</h2>
                 <p className="section-intro">Reviewers should publish their relevant expertise, affiliations, conflicts, findings, and limitations.</p>
                 <div className="record-empty-state"><strong>No review reports</strong><span>No reviewer has assessed this illustrative concept.</span></div>
               </div>
             </div>
-            <div className="document-section revision-section">
-              <div className="doc-section-index">08</div>
+            <div className="document-section stage-history-section" id="stage-history">
+              <div className="doc-section-index">09</div>
+              <div><h2>Stage history</h2><p className="section-intro">The stage label above is illustrative fixture data. There are no recorded community transitions for this concept.</p><div className="record-empty-state"><strong>No stage events recorded</strong><span>When the workflow is live, each transition will show who initiated it, the rule version, required checklist, and reason.</span></div></div>
+            </div>
+            <div className="document-section revision-section" id="history">
+              <div className="doc-section-index">10</div>
               <div>
                 <h2>Revision record</h2>
                 <div className="revision-row"><span className="revision-dot" /><div><strong>Concept v{proposal.version}</strong><p>Seeded as an illustrative example for product discussion.</p></div><time>{proposal.updated}</time></div>
