@@ -107,7 +107,7 @@ export default async function ProposalPage({
               </div>
             </div>
             <div className="document-section revision-section">
-              <div className="doc-section-index">05</div>
+              <div className="doc-section-index">09</div>
               <div>
                 <h2>Revision record</h2>
                 <div className="revision-row"><span className="revision-dot" /><div><strong>Concept v{proposal.version}</strong><p>Seeded as an illustrative example for product discussion.</p></div><time>{proposal.updated}</time></div>
@@ -120,6 +120,11 @@ export default async function ProposalPage({
               <div className="aside-card-label">STATUS IN THIS PROTOTYPE</div>
               <span className={`catalog-status stage-${proposal.stage.toLowerCase().replaceAll(" ", "-")}`}><i />{proposal.stage}</span>
               <p>This label demonstrates a possible workflow state. It does not represent a real review or community decision.</p>
+            </div>
+            <div className="aside-card">
+              <div className="aside-card-label">NEXT PROCESS GATE</div>
+              <p>{proposal.stage === "Draft concept" ? "Define scope, evidence, and process-fit before opening public discussion." : proposal.stage === "Discussion" ? "Record material objections and responses before independent review." : "Publish independent reports and responses before ballot preparation."}</p>
+              <p className="aside-muted">No stage transition occurs automatically.</p>
             </div>
             <div className="aside-card">
               <div className="aside-card-label">SCOPE</div>
