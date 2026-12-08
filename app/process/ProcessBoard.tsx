@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { proposals } from "@/lib/proposals";
 
 const columns = [
   { id: "submit", title: "Submit & triage", number: "01—02", detail: "Scope, evidence, and process-fit check" },
@@ -10,12 +11,29 @@ const columns = [
   { id: "decide", title: "Decision & release", number: "06—07", detail: "Human vote, versioned publication" },
 ];
 
-const records = [
-  { slug: "incident-reporting-for-ai-systems", ref: "LF-P-001", title: "Incident reporting for deployed AI systems", area: "Safety practice", stage: "submit", status: "Illustrative concept", description: "A proposed baseline for recording, escalating, and learning from material AI incidents.", signal: "Define scope, evidence model, and affected groups" },
-  { slug: "meaningful-notice-high-impact-decisions", ref: "LF-P-002", title: "Meaningful notice in high-impact decisions", area: "Human agency", stage: "discuss", status: "Illustrative discussion", description: "What people should be told when an AI system materially shapes a consequential decision.", signal: "Resolve scope and record material objections" },
-  { slug: "secure-ai-agent-deployment", ref: "LF-P-003", title: "Secure release practices for AI agents", area: "Security", stage: "review", status: "Illustrative expert review", description: "Controls for testing permissions, tool access, and rollback before deployment.", signal: "Threat model · reviewer conflicts · feasibility" },
-  { slug: "agent-identity-operator-accountability", ref: "LF-P-004", title: "Agent identity and operator accountability", area: "Accountability", stage: "submit", status: "Illustrative concept", description: "A discussion concept for exposing agent version, operator, tool scope, and principle commitment history.", signal: "Define agent identity, operator role, and intended scope" },
-];
+const nextGate: Record<string, string> = {
+  "LF-P-001": "Define scope, evidence model, and affected groups",
+  "LF-P-002": "Resolve scope and record material objections",
+  "LF-P-003": "Publish review findings and responses before ballot preparation",
+  "LF-P-004": "Define agent identity, operator role, and intended scope",
+};
+
+const stageMap = {
+  "Draft concept": "submit",
+  "Discussion": "discuss",
+  "Expert review": "review",
+} as const;
+
+const records = proposals.map((proposal) => ({
+  slug: proposal.slug,
+  ref: proposal.reference,
+  title: proposal.title,
+  area: proposal.category,
+  stage: stageMap[proposal.stage],
+  status: `Illustrative ${proposal.stage.toLowerCase()}`,
+  description: proposal.summary,
+  signal: nextGate[proposal.reference] ?? "Define evidence and process-fit",
+}));
 
 export default function ProcessBoard() {
   const [query, setQuery] = useState("");
