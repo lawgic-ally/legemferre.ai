@@ -391,3 +391,21 @@ h1 em, h2 em { font-family: var(--serif); font-weight: 500; letter-spacing: -.04
   .governance-closing { display: block; margin-bottom: 45px; }
   .governance-closing > p { margin-top: 11px; }
 }
+
+
+/* Proposed ballot defaults */
+.governance-ballot-section { margin-bottom: 88px; }
+.governance-ballot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.governance-ballot-card { min-height: 170px; padding: 22px; background: #fbfcf8; border: 1px solid #dce2da; }
+.governance-ballot-card h3 { margin: 20px 0 9px; font-size: 17px; font-weight: 500; letter-spacing: -.025em; }
+.governance-ballot-card > p { max-width: 390px; margin: 0; color: #647168; font-size: 11px; line-height: 1.8; }
+.governance-ballot-example { display: grid; grid-template-columns: 220px 1fr; gap: 18px; align-items: center; margin-top: 12px; padding: 19px 22px; background: #e8eee6; border: 1px solid #d7e1d6; }
+.governance-ballot-example > p { margin: 0; color: #46564b; font-size: 12px; line-height: 1.7; }
+.governance-ballot-note { margin-top: 12px; padding: 17px 20px; border-left: 2px solid #9d8151; background: #f0eee6; color: #62685d; font-size: 11px; line-height: 1.8; }
+.governance-ballot-note strong { color: var(--ink); }
+@media (max-width: 680px) {
+  .governance-ballot-section { margin-bottom: 65px; }
+  .governance-ballot-grid { grid-template-columns: 1fr; }
+  .governance-ballot-card { min-height: auto; }
+  .governance-ballot-example { grid-template-columns: 1fr; gap: 9px; }
+}
