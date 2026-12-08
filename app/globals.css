@@ -872,3 +872,10 @@ h1 em, h2 em { font-family: var(--serif); font-weight: 500; letter-spacing: -.04
   .process-gates-list { margin-top: 23px; }
   .workspace-heading-actions { align-items: flex-start; }
 }
+
+
+/* Evidence, discussion, and review record states */
+.record-empty-state { display: grid; gap: 6px; margin-top: 12px; padding: 14px 16px; border: 1px dashed #cbd6cc; background: #f5f7f2; }
+.record-empty-state strong { color: #536258; font-size: 11px; font-weight: 600; }
+.record-empty-state span { max-width: 610px; color: #7d8981; font-size: 10px; line-height: 1.7; }
+.proposal-aside .aside-card:first-child + .aside-card { border-top: 2px solid #78a187; }
