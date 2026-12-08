@@ -19,7 +19,7 @@ export function SiteHeader() {
       </a>
       <nav className="main-nav" aria-label="Main navigation">
         <a href="/standards">Standards</a>
-        <a href="/governance">Governance</a>
+        <a href="/governance">Governance</a>\n        <a href="/process">Process board</a>
         <a href="/#process">How it works</a>
         <a href="/#principles">Principles</a>
       </nav>
