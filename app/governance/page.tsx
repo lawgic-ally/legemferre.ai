@@ -136,7 +136,7 @@ export default function GovernancePage() {
             <article>
               <span className="governance-card-index">01 / SIGN IN</span>
               <h3>Nickname and password by default</h3>
-              <p>Create a public nickname and password; store a password verifier, never the password itself. Do not require email, phone, legal name, identity document, or professional credentials. Explain that account recovery without a contact address needs a separate recovery method.</p>
+              <p>Create a public nickname and password; store a password verifier, never the password itself. Do not require email, phone, legal name, identity document, or professional credentials. In settings, people may optionally add a photo, bio, linked X or LinkedIn account, or recovery email; each stays optional and has a clear removal path.</p>
             </article>
             <article>
               <span className="governance-card-index">02 / OPTIONAL</span>
@@ -146,11 +146,11 @@ export default function GovernancePage() {
             <article>
               <span className="governance-card-index">03 / BALLOT</span>
               <h3>One account, one vote</h3>
-              <p>Any account created before the ballot opens can vote under the same rules. No waiting period, expertise test, token, or stake. Freeze the roll when voting opens and publish the eligible count, not a list of private account details.</p>
+              <p>Any account created before the ballot opens can vote under the same rules. No waiting period, expertise test, token, or stake. Use proportionate anti-abuse controls; AI may flag suspicious patterns for human review, never automatically deny or ban a person.</p>
             </article>
           </div>
           <div className="governance-eligibility-note">
-            <strong>Data minimisation, honestly stated:</strong> this design avoids asking for contact details or identity documents, but cannot promise zero personal data. Nicknames, password verifiers, wallet addresses, public contributions, and security logs may still identify or be linkable to someone. Minimise and set retention limits for security logs, avoid advertising analytics, and keep ballot choices separate from public account identity. One account, one vote gives equal account weight, but without identity checks it cannot guarantee one vote per human. Use transparent anti-abuse rules and an appeal route; never sell or transfer voting power.
+            <strong>Data minimisation, honestly stated:</strong> this design avoids requiring contact details or identity documents, but cannot promise zero personal data. Nicknames, password verifiers, optional profile details, wallet addresses, public contributions, and security logs may still identify or be linkable to someone. Avoid advertising analytics; minimise security data and set short retention limits. Shared IP addresses, VPNs, and mobile networks can make unrelated people look connected, so IP signals must never trigger automatic exclusion. Keep ballot choices separate from public account identity. One account, one vote gives equal account weight, but without identity checks it cannot guarantee one vote per human. Use transparent anti-abuse rules and an appeal route; never sell or transfer voting power.
           </div>
         </section>
 
