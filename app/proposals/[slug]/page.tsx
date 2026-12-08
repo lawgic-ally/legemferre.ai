@@ -83,7 +83,7 @@ export default async function ProposalPage({
               </div>
             </div>
             <div className="document-section">
-              <div className="doc-section-index">06</div>
+              <div className="doc-section-index">05</div>
               <div>
                 <h2>Evidence and sources</h2>
                 <p className="section-intro">A real proposal should cite primary sources, explain how evidence was gathered, and distinguish verified facts from assumptions.</p>
@@ -91,7 +91,7 @@ export default async function ProposalPage({
               </div>
             </div>
             <div className="document-section">
-              <div className="doc-section-index">07</div>
+              <div className="doc-section-index">06</div>
               <div>
                 <h2>Discussion and objections</h2>
                 <p className="section-intro">Substantive objections should remain visible until answered, withdrawn, or explicitly carried forward.</p>
@@ -99,7 +99,7 @@ export default async function ProposalPage({
               </div>
             </div>
             <div className="document-section">
-              <div className="doc-section-index">08</div>
+              <div className="doc-section-index">07</div>
               <div>
                 <h2>Independent review</h2>
                 <p className="section-intro">Reviewers should publish their relevant expertise, affiliations, conflicts, findings, and limitations.</p>
@@ -107,7 +107,7 @@ export default async function ProposalPage({
               </div>
             </div>
             <div className="document-section revision-section">
-              <div className="doc-section-index">09</div>
+              <div className="doc-section-index">08</div>
               <div>
                 <h2>Revision record</h2>
                 <div className="revision-row"><span className="revision-dot" /><div><strong>Concept v{proposal.version}</strong><p>Seeded as an illustrative example for product discussion.</p></div><time>{proposal.updated}</time></div>
