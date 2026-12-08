@@ -81,10 +81,8 @@ export const proposals: Proposal[] = [
       "What evidence should teams publish without exposing sensitive attack details?",
       "Which deployment contexts need stronger independent assessment?"
     ]
-  }
-];
-
-export const proposalCategories = [...new Set(proposals.map((proposal) => proposal.category))  {
+  },
+  {
     slug: "agent-identity-operator-accountability",
     reference: "LF-P-004",
     category: "Accountability",
@@ -105,8 +103,10 @@ export const proposalCategories = [...new Set(proposals.map((proposal) => propos
       "How should an agent identity survive operator changes, model updates, or key revocation?",
       "What evidence, if any, could support monitoring claims without overstating what can be verified?"
     ]
-  },
+  }
 ];
+
+export const proposalCategories = [...new Set(proposals.map((proposal) => proposal.category))];
 
 export function getProposal(slug: string): Proposal | undefined {
   return proposals.find((proposal) => proposal.slug === slug);
