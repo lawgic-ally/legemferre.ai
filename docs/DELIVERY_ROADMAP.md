@@ -55,8 +55,8 @@ These are working defaults, not adopted rules:
 
 ## Next execution sequence
 
-1. Generate and review the checked-in Drizzle migration from the current proposal and auth schemas.
-2. Prepare an idempotent seed for clearly labeled illustrative records, without inventing user activity or stage events.
+1. Generate and review the checked-in Drizzle migration from the current proposal and auth schemas. **Done:** migration SQL, journal, and snapshot are generated and ready for review; no database has been migrated.
+2. **Done:** add and locally syntax-check a guarded one-time seed script for illustrative records; it requires explicit confirmation, rejects non-illustrative content, and refuses a target database that already contains proposals. It creates no stage history or fabricated authors.
 3. Provision a separate Neon preview database and connect it only to the private Vercel preview environment.
 4. Apply the migration and seed, switch `PUBLIC_RECORDS_SOURCE=database`, and verify catalogue, proposal content, evidence, discussion, objections, reviews, revisions, and stage history.
 5. Keep fixture mode as the default until the database-backed preview passes review; keep auth and all writes disabled during this read-only cutover.

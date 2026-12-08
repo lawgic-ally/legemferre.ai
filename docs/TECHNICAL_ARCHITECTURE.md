@@ -1,7 +1,7 @@
 # Legem Ferre — technical architecture
 
 Updated: 8 December 2026  
-Scope: private preview. Proposal schema and read-only repository code are on the private branch; fixture mode remains the default. No database service or migration is provisioned/applied yet.
+Scope: private preview. Proposal schema, read-only repository code, versioned public read API, and generated initial Drizzle migration are on the private branch. Fixture mode remains the default. No database service has been provisioned and no migration has been applied.
 
 ## Recommended application shape
 
@@ -107,6 +107,8 @@ Scope: private preview. Proposal schema and read-only repository code are on the
 ## Current implementation state
 
 - The proposal schema is defined in `lib/db/proposal-schema.ts`; the public read adapter is in `lib/proposal-records.ts`.
+- A generated initial migration and schema snapshot are checked in under `drizzle/`; see `docs/DATABASE_MIGRATION.md`. The migration has not been applied.
+- Read-only catalogue and record endpoints are available under `/api/v1/proposals`; see `docs/PUBLIC_API.md`.
 - `PUBLIC_RECORDS_SOURCE=fixtures` is the default. Setting it to `database` requires a migrated, preview-only PostgreSQL database.
 - Catalogue and detail read models map revisions, evidence, discussion edits, objections, reviewer disclosures, and stage events to public fields. No proposal write endpoint or submission form persists data yet.
 - Better Auth is still disabled. No voter eligibility, ballot, vote, tally, or agent API is operational.
@@ -119,4 +121,4 @@ Scope: private preview. Proposal schema and read-only repository code are on the
 4. Retention: set exact retention for unverified accounts, deleted accounts, operational logs, and backups before real registration.
 5. Agent scopes: default to read-only, with separate scopes for post/comment and proposal creation; issue no voting scope. Human auth is disabled until a privacy-preserving abuse limiter and retention defaults are implemented.
 
-Neon and Better Auth are selected, but no database service has been provisioned and no migration has been applied. Fixture mode remains on and signup remains disabled. Do not enable database mode until a separate preview database is connected and migrated. Do not enable real registration until the email sender, abuse controls, and retention defaults are configured and reviewed.
+Neon and Better Auth are selected. The initial Drizzle migration is generated and checked in, and a guarded illustrative seed script is ready. No database service has been provisioned and the migration has not been applied. Fixture mode remains on and signup remains disabled. Do not enable database mode until a separate preview database is connected and migrated. Do not enable real registration until the email sender, abuse controls, and retention defaults are configured and reviewed.

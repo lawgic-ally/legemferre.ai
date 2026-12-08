@@ -50,7 +50,7 @@ Every submitted revision stores an immutable snapshot:
 - `knownLimitations` and `openQuestions`.
 - `changeSummary` (required after first submission).
 - `authorActorId`, `submittedAt`.
-- `contentHash`: SHA-256 over canonical UTF-8 JSON of the above content fields, with stable key ordering and documented canonicalization version.
+- `contentHash`: SHA-256 over canonical UTF-8 JSON of `{ title, summary, category, content }`, where `content` contains the problem, scope, principle, keyed requirements, implementation guidance, limitations, and open questions. Canonicalization version 1 sorts object keys recursively, preserves array order, and uses UTF-8 JSON without extra whitespace. IDs, actor metadata, timestamps, and the hash itself are excluded.
 
 A displayed revision diff compares the structured fields and requirement keys, and links to both full snapshots. The hash is an integrity check, not proof of who authored the text or when it was authored. The public event history and Git release commit provide additional audit evidence; cryptographic signing/anchoring can be evaluated later without making blockchain a dependency.
 

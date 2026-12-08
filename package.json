@@ -8,7 +8,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed:preview": "node scripts/seed-preview.mjs"
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "^1.7.30",
