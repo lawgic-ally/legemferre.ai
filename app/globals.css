@@ -409,3 +409,18 @@ h1 em, h2 em { font-family: var(--serif); font-weight: 500; letter-spacing: -.04
   .governance-ballot-card { min-height: auto; }
   .governance-ballot-example { grid-template-columns: 1fr; gap: 9px; }
 }
+
+
+/* Proposed pilot voter eligibility */
+.governance-eligibility-section { margin-bottom: 88px; }
+.governance-eligibility-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.governance-eligibility-grid article { min-height: 205px; padding: 21px; background: #fbfcf8; border: 1px solid #dce2da; }
+.governance-eligibility-grid h3 { margin: 20px 0 9px; font-size: 16px; font-weight: 500; letter-spacing: -.025em; }
+.governance-eligibility-grid p { margin: 0; color: #647168; font-size: 11px; line-height: 1.8; }
+.governance-eligibility-note { margin-top: 12px; padding: 17px 20px; border-left: 2px solid #9d8151; background: #f0eee6; color: #62685d; font-size: 11px; line-height: 1.8; }
+.governance-eligibility-note strong { color: var(--ink); }
+@media (max-width: 680px) {
+  .governance-eligibility-section { margin-bottom: 65px; }
+  .governance-eligibility-grid { grid-template-columns: 1fr; }
+  .governance-eligibility-grid article { min-height: auto; }
+}
