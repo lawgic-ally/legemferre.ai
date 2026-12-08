@@ -15,7 +15,7 @@ export default function LaunchExperience() {
   const router = useRouter();
   const [scene, setScene] = useState(0);
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
+    const onWheel = (event: WheelEvent) => {\n      if (Math.abs(event.deltaY) > 4) setScene((current) => Math.max(0, Math.min(current + (event.deltaY > 0 ? 1 : -1), scenes.length - 1)));\n    };\n    const onKey = (event: KeyboardEvent) => {
       if (event.key === "ArrowDown" || event.key === " ") setScene((current) => Math.min(current + 1, scenes.length - 1));
       if (event.key === "ArrowUp") setScene((current) => Math.max(current - 1, 0));
       if (event.key === "Escape") router.push("/auth");
