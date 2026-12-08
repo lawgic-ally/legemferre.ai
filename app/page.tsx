@@ -61,7 +61,7 @@ export default function Home() {
           <a href="#process">How it works</a>
           <a href="#principles">Principles</a>
         </nav>
-        <a className="header-link" href="/join">Get involved <Arrow diagonal /></a>
+        <a className="header-link" href="/launch">Launch app <Arrow diagonal /></a>
       </header>
 
       <section className="hero" id="top">
