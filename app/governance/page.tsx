@@ -121,14 +121,42 @@ export default function GovernancePage() {
             <article className="governance-role-card">
               <span className="governance-card-index">C / PARTICIPANT</span>
               <h3>Shape the outcome</h3>
-              <p>Everyone can contribute to public discussion. Eligibility to vote, if a proposal reaches a ballot, must follow a published rule fixed before voting begins.</p>
+              <p>Everyone can contribute to public discussion. Reviewers bring relevant expertise; voting eligibility follows a separate, published pilot rule.</p>
             </article>
+          </div>
+        </section>
+
+        <section className="governance-section governance-eligibility-section" aria-labelledby="eligibility-title">
+          <div className="governance-section-heading">
+            <div className="section-label"><span>03</span> PROPOSED PILOT ELIGIBILITY</div>
+            <h2 id="eligibility-title">Open participation.<br /><em>A defined ballot roll.</em></h2>
+            <p>Keep reading, commenting, and submitting evidence open to everyone. For a pilot ballot, use clear non-financial participation criteria without requiring a profession, employer, nationality, or public legal name.</p>
+          </div>
+          <div className="governance-eligibility-grid">
+            <article>
+              <span className="governance-card-index">01 / JOIN</span>
+              <h3>Private account, public pseudonym</h3>
+              <p>Use a verified contact method and a public pseudonym. Confirm the code of conduct, one-account-per-person commitment, and relevant conflict disclosures. Do not publish contact details.</p>
+            </article>
+            <article>
+              <span className="governance-card-index">02 / PARTICIPATE</span>
+              <h3>Take part before the ballot</h3>
+              <p>Be active in the proposal discussion for at least 30 days and make one substantive contribution: a comment, evidence submission, or review. Publish the standard for what counts and offer accessible ways to participate.</p>
+            </article>
+            <article>
+              <span className="governance-card-index">03 / SNAPSHOT</span>
+              <h3>Freeze the roll in advance</h3>
+              <p>Publish the eligibility count and freeze the voter roll 14 days before voting opens. Provide a confidential route to challenge an eligibility decision, with an appeal before the ballot starts.</p>
+            </article>
+          </div>
+          <div className="governance-eligibility-note">
+            <strong>Privacy and Sybil-resistance trade-off:</strong> a verified contact, waiting period, and human review can deter casual duplicate accounts, but cannot prove one person has only one account. For the first pilot, avoid government-ID collection, biometrics, or public identity checks; describe the limit honestly and provide a confidential challenge process. Decide separately whether a stronger, privacy-preserving uniqueness credential is necessary.
           </div>
         </section>
 
         <section className="governance-rule-panel" aria-labelledby="guardrails-title">
           <div>
-            <div className="section-label"><span>03</span> DECISION GUARDRAILS</div>
+            <div className="section-label"><span>04</span> DECISION GUARDRAILS</div>
             <h2 id="guardrails-title">No surprises<br /><em>at the ballot.</em></h2>
           </div>
           <ul>
@@ -142,7 +170,7 @@ export default function GovernancePage() {
 
         <section className="governance-section governance-ballot-section" aria-labelledby="ballot-defaults-title">
           <div className="governance-section-heading">
-            <div className="section-label"><span>04</span> PROPOSED PILOT BALLOT DEFAULTS</div>
+            <div className="section-label"><span>05</span> PROPOSED PILOT BALLOT DEFAULTS</div>
             <h2 id="ballot-defaults-title">Seek agreement first.<br /><em>Vote if needed.</em></h2>
             <p>A ballot is a fallback after the group has made a serious effort to resolve objections. These proposed numbers are a starting point for the pilot, not rules currently in force.</p>
           </div>
@@ -169,16 +197,16 @@ export default function GovernancePage() {
 
         <section className="governance-section" aria-labelledby="open-questions-title">
           <div className="governance-section-heading">
-            <div className="section-label"><span>05</span> QUESTIONS FOR THE PILOT</div>
+            <div className="section-label"><span>06</span> QUESTIONS FOR THE PILOT</div>
             <h2 id="open-questions-title">Some safeguards still need<br /><em>community input.</em></h2>
-            <p>The quorum and threshold above are proposed for discussion. Before a real pilot, participants still need to define eligibility, appeals, and practical timelines. Voting power should not be bought or transferred.</p>
+            <p>The voter model, quorum, and threshold above are proposed for discussion. Before a real pilot, participants still need to decide the assurance level, appeals, and practical timelines. Voting power should not be bought or transferred.</p>
           </div>
           <div className="governance-open-grid">
             <article>
               <span>DECISION 01</span>
-              <h3>Who may vote?</h3>
-              <p>Choose public, privacy-respecting eligibility criteria and a proportionate way to limit duplicate identities without creating an unnecessary identity database.</p>
-              <b>OPEN · TO DEFINE BEFORE THE PILOT</b>
+              <h3>How much identity assurance is enough?</h3>
+              <p>Decide whether the low-data pilot checks above are proportionate, or whether stronger proof of uniqueness is necessary. Set a privacy and appeal standard before selecting any credential provider.</p>
+              <b>OPEN · TO DECIDE BEFORE THE PILOT</b>
             </article>
             <article>
               <span>DECISION 02</span>
@@ -197,7 +225,7 @@ export default function GovernancePage() {
 
         <section className="governance-pilot" aria-labelledby="pilot-title">
           <div className="governance-pilot-copy">
-            <div className="section-label"><span>06</span> FIRST PILOT / ILLUSTRATIVE SCOPE</div>
+            <div className="section-label"><span>07</span> FIRST PILOT / ILLUSTRATIVE SCOPE</div>
             <h2 id="pilot-title">Incident reporting<br /><em>for deployed AI.</em></h2>
             <p>A focused starting point: explore a common way for organizations to record, escalate, and learn from material AI incidents.</p>
             <Link href="/proposals/incident-reporting-for-ai-systems">Review the illustrative concept <span aria-hidden="true">→</span></Link>
