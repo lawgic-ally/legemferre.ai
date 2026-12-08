@@ -11,10 +11,10 @@ const columns = [
 ];
 
 const records = [
-  { slug: "incident-reporting-for-ai-systems", ref: "LF-P-001", title: "Incident reporting for deployed AI systems", area: "Safety practice", stage: "discuss", status: "Illustrative discussion", description: "A proposed baseline for recording, escalating, and learning from material AI incidents.", signal: "Scope questions · evidence model · affected groups" },
-  { slug: "meaningful-notice-high-impact-decisions", ref: "LF-P-002", title: "Meaningful notice in high-impact decisions", area: "Human agency", stage: "submit", status: "Illustrative concept", description: "What people should be told when an AI system materially shapes a consequential decision.", signal: "Problem framing · legal context · scope" },
+  { slug: "incident-reporting-for-ai-systems", ref: "LF-P-001", title: "Incident reporting for deployed AI systems", area: "Safety practice", stage: "submit", status: "Illustrative concept", description: "A proposed baseline for recording, escalating, and learning from material AI incidents.", signal: "Define scope, evidence model, and affected groups" },
+  { slug: "meaningful-notice-high-impact-decisions", ref: "LF-P-002", title: "Meaningful notice in high-impact decisions", area: "Human agency", stage: "discuss", status: "Illustrative discussion", description: "What people should be told when an AI system materially shapes a consequential decision.", signal: "Resolve scope and record material objections" },
   { slug: "secure-ai-agent-deployment", ref: "LF-P-003", title: "Secure release practices for AI agents", area: "Security", stage: "review", status: "Illustrative expert review", description: "Controls for testing permissions, tool access, and rollback before deployment.", signal: "Threat model · reviewer conflicts · feasibility" },
-  { slug: "agent-identity-operator-accountability", ref: "LF-P-004", title: "Agent identity and operator accountability", area: "Accountability", stage: "decide", status: "Illustrative ballot preparation", description: "A discussion concept for exposing agent version, operator, tool scope, and principle commitment history.", signal: "Ballot rules must be public before any vote" },
+  { slug: "agent-identity-operator-accountability", ref: "LF-P-004", title: "Agent identity and operator accountability", area: "Accountability", stage: "submit", status: "Illustrative concept", description: "A discussion concept for exposing agent version, operator, tool scope, and principle commitment history.", signal: "Define agent identity, operator role, and intended scope" },
 ];
 
 export default function ProcessBoard() {
