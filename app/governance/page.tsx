@@ -27,7 +27,7 @@ const stages = [
     number: "03",
     title: "Discuss",
     label: "Open participation",
-    body: "Anyone can comment, submit evidence, identify affected groups, and raise objections. Authors respond in a visible revision record.",
+    body: "Anyone can comment, submit evidence, identify affected groups, and raise objections. The facilitator records and works through substantive objections before a ballot is considered; authors respond in a visible revision record.",
     record: "Comments · evidence · response matrix",
   },
   {
@@ -140,11 +140,38 @@ export default function GovernancePage() {
           </ul>
         </section>
 
+        <section className="governance-section governance-ballot-section" aria-labelledby="ballot-defaults-title">
+          <div className="governance-section-heading">
+            <div className="section-label"><span>04</span> PROPOSED PILOT BALLOT DEFAULTS</div>
+            <h2 id="ballot-defaults-title">Seek agreement first.<br /><em>Vote if needed.</em></h2>
+            <p>A ballot is a fallback after the group has made a serious effort to resolve objections. These proposed numbers are a starting point for the pilot, not rules currently in force.</p>
+          </div>
+          <div className="governance-ballot-grid">
+            <article className="governance-ballot-card">
+              <span className="governance-card-index">QUORUM / PROPOSED</span>
+              <h3>Half of eligible voters</h3>
+              <p>At least 50% of the electorate, rounded up, must cast a Yes or No vote. Abstentions are reported separately and do not count toward quorum.</p>
+            </article>
+            <article className="governance-ballot-card">
+              <span className="governance-card-index">APPROVAL / PROPOSED</span>
+              <h3>Two-thirds in favour</h3>
+              <p>At least two-thirds of valid Yes or No votes must support adoption. Abstentions are excluded from this calculation and shown in the public result.</p>
+            </article>
+          </div>
+          <div className="governance-ballot-example">
+            <span className="governance-card-index">EXAMPLE / 20 ELIGIBLE VOTERS</span>
+            <p>At least 10 must cast Yes or No for quorum. If exactly 10 do, at least 7 must vote Yes for the proposal to pass.</p>
+          </div>
+          <div className="governance-ballot-note">
+            <strong>Before opening a ballot:</strong> publish and lock the eligible electorate, final text, ballot wording, timetable, and decision rules. If quorum or the approval threshold is not met, the proposal is not adopted and returns for discussion or revision. The rules are not changed after the result is known.
+          </div>
+        </section>
+
         <section className="governance-section" aria-labelledby="open-questions-title">
           <div className="governance-section-heading">
-            <div className="section-label"><span>04</span> QUESTIONS FOR THE PILOT</div>
-            <h2 id="open-questions-title">The safeguards are<br /><em>part of the design.</em></h2>
-            <p>These choices need community input before any real proposal can enter a vote. The draft recommends avoiding transferable token-weighted votes, which can concentrate influence by wealth.</p>
+            <div className="section-label"><span>05</span> QUESTIONS FOR THE PILOT</div>
+            <h2 id="open-questions-title">Some safeguards still need<br /><em>community input.</em></h2>
+            <p>The quorum and threshold above are proposed for discussion. Before a real pilot, participants still need to define eligibility, appeals, and practical timelines. Voting power should not be bought or transferred.</p>
           </div>
           <div className="governance-open-grid">
             <article>
@@ -155,14 +182,14 @@ export default function GovernancePage() {
             </article>
             <article>
               <span>DECISION 02</span>
-              <h3>What passes?</h3>
-              <p>Set quorum, approval threshold, abstention treatment, and any staged decision rule. Publish the choice and its rationale before a ballot.</p>
+              <h3>How can a process be challenged?</h3>
+              <p>Define who hears an appeal, what evidence is considered, how quickly it is handled, and when a decision must be paused or rerun.</p>
               <b>OPEN · TO DEFINE BEFORE THE PILOT</b>
             </article>
             <article>
               <span>DECISION 03</span>
-              <h3>How can a process be challenged?</h3>
-              <p>Define who hears an appeal, what evidence is considered, how quickly it is handled, and when a decision must be paused or rerun.</p>
+              <h3>How long should each stage take?</h3>
+              <p>Set realistic discussion, review, and voting periods that allow global participation while keeping the process moving.</p>
               <b>OPEN · TO DEFINE BEFORE THE PILOT</b>
             </article>
           </div>
@@ -170,7 +197,7 @@ export default function GovernancePage() {
 
         <section className="governance-pilot" aria-labelledby="pilot-title">
           <div className="governance-pilot-copy">
-            <div className="section-label"><span>05</span> FIRST PILOT / ILLUSTRATIVE SCOPE</div>
+            <div className="section-label"><span>06</span> FIRST PILOT / ILLUSTRATIVE SCOPE</div>
             <h2 id="pilot-title">Incident reporting<br /><em>for deployed AI.</em></h2>
             <p>A focused starting point: explore a common way for organizations to record, escalate, and learn from material AI incidents.</p>
             <Link href="/proposals/incident-reporting-for-ai-systems">Review the illustrative concept <span aria-hidden="true">→</span></Link>
