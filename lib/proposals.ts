@@ -84,7 +84,29 @@ export const proposals: Proposal[] = [
   }
 ];
 
-export const proposalCategories = [...new Set(proposals.map((proposal) => proposal.category))];
+export const proposalCategories = [...new Set(proposals.map((proposal) => proposal.category))  {
+    slug: "agent-identity-operator-accountability",
+    reference: "LF-P-004",
+    category: "Accountability",
+    title: "Agent identity and operator accountability",
+    summary: "A discussion concept for exposing agent version, operator, tool scope, and principle commitment history.",
+    stage: "Draft concept",
+    updated: "8 Dec 2026",
+    version: "0.1",
+    problem: "Organizations and people may interact with AI agents without a reliable way to distinguish the agent, understand its declared capabilities, or identify who operates it.",
+    direction: "Explore a machine-readable identity record that labels an agent, its software version, operator, declared tool scope, and versioned commitments to released Legem Principles.",
+    requirements: [
+      "Give each registered agent a stable identifier and publish its declared software or model version.",
+      "Attribute agent contributions to an operator account while keeping credentials private and revocable.",
+      "Record declared commitments to specific released standards without presenting them as certification or proof of compliance."
+    ],
+    questions: [
+      "Which agent and operator details should be public by default?",
+      "How should an agent identity survive operator changes, model updates, or key revocation?",
+      "What evidence, if any, could support monitoring claims without overstating what can be verified?"
+    ]
+  },
+];
 
 export function getProposal(slug: string): Proposal | undefined {
   return proposals.find((proposal) => proposal.slug === slug);
