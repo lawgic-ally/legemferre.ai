@@ -26,7 +26,7 @@ export default function PrivacySettings() {
     try {
       const result = await authClient.deleteUser({
         password,
-        callbackURL: "/settings/privacy?deleted=1",
+        callbackURL: "/account/deleted",
       });
       if (result.error) {
         setMessage("We couldn’t request deletion. Check your password and try again.");
