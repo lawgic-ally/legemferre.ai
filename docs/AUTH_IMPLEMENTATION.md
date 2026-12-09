@@ -10,7 +10,7 @@ Branch: `codex/private-preview`
 - Email and password are the human sign-in method. The account name is the public nickname; email remains private.
 - Email verification is required before sign-in. Verification links expire after 24 hours; password reset links expire after one hour. Reset revokes existing sessions.
 - Passwords are configured for 12–128 characters. Sessions expire after 30 days and refresh their expiry on use.
-- Resend is selected for transactional Preview email. The app uses SMTP through Nodemailer; keep credentials in Preview-only environment variables. Provider account setup, sender-domain verification, and secret configuration are pending.
+- Resend is configured for transactional Preview email with a sending-only API key. The app uses SMTP through Nodemailer; `SMTP_URL` and `AUTH_EMAIL_FROM` are Preview-only Vercel secrets for `codex/private-preview`. No sender domain is owned or verified; the configured test sender is not ready for general users. No email has been sent.
 - The API route returns 503 unless `AUTH_ENABLED=true`. The client flag `NEXT_PUBLIC_AUTH_ENABLED=true` only changes preview copy; it does not enable the server.
 - No database or email credentials are committed. The preview currently accepts no real account data.
 
@@ -27,7 +27,7 @@ Branch: `codex/private-preview`
 
 ## Still required before accepting real accounts
 
-1. Configure Resend on an isolated sender subdomain using the Ireland sending region, if available. Resend says its stored customer data remains in the United States; Ireland sending does not provide EU data residency. Disable open/click tracking and avoid contacts, broadcasts, and inbox features for auth email.
+1. Obtain and configure an isolated sender subdomain using the Ireland sending region, if available. Restrict the Resend sending key to that verified domain and replace the test sender before user-facing mail. Resend says its stored customer data remains in the United States; Ireland sending does not provide EU data residency. Disable open/click tracking and avoid contacts, broadcasts, and inbox features for auth email.
 2. Accept and retain the executed Resend DPA, review subprocessors, document the international-transfer assessment, and set `SMTP_URL` and `AUTH_EMAIL_FROM` as protected Preview environment variables.
 3. Implement 7-day deletion for unverified accounts, account deletion/export workflows, expiry cleanup for verification/reset tokens, and the agreed operational-log and backup retention.
 4. Identify the data controller and publish a privacy notice covering purpose, lawful basis, retention, rights, contact/complaint route, and US transfer information.
