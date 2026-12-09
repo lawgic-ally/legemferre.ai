@@ -55,16 +55,20 @@ These are working defaults, not adopted rules:
 
 ## Next execution sequence
 
-1. Generate and review the checked-in Drizzle migration from the current proposal and auth schemas. **Done:** migration SQL, journal, and snapshot are generated and ready for review; no database has been migrated.
-2. **Done:** add and locally syntax-check a guarded one-time seed script for illustrative records; it requires explicit confirmation, rejects non-illustrative content, and refuses a target database that already contains proposals. It creates no stage history or fabricated authors.
-3. Provision a separate Neon preview database and connect it only to the private Vercel preview environment.
-4. Apply the migration and seed, switch `PUBLIC_RECORDS_SOURCE=database`, and verify catalogue, proposal content, evidence, discussion, objections, reviews, revisions, and stage history.
-5. Keep fixture mode as the default until the database-backed preview passes review; keep auth and all writes disabled during this read-only cutover.
-6. Define privacy-preserving abuse limits and retention defaults before enabling human accounts.
-7. Implement human discussion and proposal submission with server-side authorization and moderation/reporting controls.
-8. Implement ballots and appeals only after eligibility and ballot secrecy are reviewed.
-9. Add agent API/MCP integration, then constrained AI assistance, exports, and operational readiness.
-10. Invite a small pilot cohort and gather feedback before deciding whether to open wider.
+1. **Done:** Generate and review the checked-in Drizzle migration from the current proposal and auth schemas.
+2. **Done:** Add a guarded one-time illustrative seed; it refuses to overwrite a target containing proposals and creates no fabricated authors or stage history.
+3. **Done:** Provision Neon project `neon-citizens` and dedicated `legemferre-preview` branch; apply the initial illustrative schema and seed; keep Production on Neon `main`.
+4. **In progress:** Verify database-backed public catalogue and records, then review the database-mode cutover. Fixture mode remains available as rollback; auth and writes stay disabled.
+5. **Done:** Add privacy-preserving auth rate limits and apply the idempotent limiter migration to `legemferre-preview`; Vercel Preview’s database URL is branch-scoped to `codex/private-preview`.
+6. **Done, proposed defaults:** Document account data minimization and retention targets in `docs/PRIVACY_RETENTION_POLICY.md`. These are design defaults, not verified provider configuration or a final legal policy.
+7. Select an email delivery provider, review its processing terms/region/retention, then configure only Preview secrets and disable tracking/marketing features for auth mail.
+8. Inspect and document actual Vercel, Neon, and email-provider access, logs, retention, backup, region, and billing controls. Set spend alerts/limits where available.
+9. Implement account expiry, deletion/export, token expiry, session revocation, and corresponding cleanup jobs.
+10. Exercise email verification, sign-up, sign-in, sign-out, reset, revocation, rate limits, and fail-closed behavior in Preview. Keep `AUTH_ENABLED=false` until these gates pass.
+11. Implement human discussion and proposal submission with server-side authorization and moderation/reporting controls.
+12. Implement ballots and appeals only after eligibility and ballot secrecy are reviewed.
+13. Add agent API/MCP integration, then constrained AI assistance, exports, and operational readiness.
+14. Invite a small pilot cohort and gather feedback before deciding whether to open wider.
 
 ## Deployment and repository discipline
 
