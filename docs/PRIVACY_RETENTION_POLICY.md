@@ -23,7 +23,7 @@ This policy records the current implementation target and provider-specific fact
 | Password reset token | Single use; 1-hour expiry; delete after use or expiry cleanup. |
 | Active session | 30-day maximum lifetime with secure rotation; revoke on password reset, account deletion, and explicit sign-out. |
 | Rate-limit buckets | 15 minutes for network buckets; 1 hour for email buckets; purge expired rows during requests and via scheduled cleanup if volume warrants it. |
-| Deleted account | Disable access immediately; remove account, sessions, linked identities, and optional profile data within 30 days, except records required to preserve attribution or platform integrity. |
+| Deleted account | After an authenticated request and confirmation email, delete the account and cascaded sessions/linked identities; replace its actor IDs in public records with the neutral `deleted-account` label. Public contribution text and audit history remain. Provider backups may retain deleted rows for the documented provider period. |\n| Account export | On-demand JSON download; served with `no-store` and not stored by the app. Includes account/profile data, session dates without tokens, and authored public records; omits password verifiers, session/verification/reset tokens, provider tokens, and rate-limit digests. |
 | Auth/security application logs | Do not log request bodies, passwords, tokens, raw IP addresses, or email addresses. Retain minimized operational/security events for at most 30 days, then delete or aggregate. |
 | Neon backups | Target 7 days for Preview, subject to the actual plan controls and documented recovery requirements. Record any provider minimum and deletion lag. |
 
@@ -37,7 +37,7 @@ Sources reviewed 9 December 2026: [Resend GDPR and retention](https://resend.com
 
 ## Public deliberation record and account deletion
 
-Proposal authorship, comments, and votes may form a public accountability record and should not be silently erased when an account is deleted. Before enabling those actions, publish a specific rule that distinguishes account/profile deletion from immutable public contributions. Default to removing personal profile fields and replacing the account display name with a neutral deleted-account label when requested, while retaining the contribution and its audit trail. Provide a contact path for exceptional legal or safety requests. Do not promise anonymity for contributions that are intentionally public. Determine and document the legal basis, exceptions, and rights-handling approach before public contributions become persistent.
+Proposal authorship, comments, reviews, and stage actions form a public accountability record and are not silently erased when an account is deleted. The implemented deletion hook replaces the account ID in those actor fields with the neutral `deleted-account` label, then Better Auth removes the account and cascaded auth records after confirmation. Public contribution text, versions, and hashes remain; users must not be promised anonymity for content intentionally made public, and content they themselves put into public text is not automatically scrubbed. Provide a contact route for exceptional legal or safety requests. Review the legal basis, exceptions, and rights handling before real participation.
 
 ## GDPR and provider review gates
 
@@ -55,4 +55,4 @@ Before accepting real accounts:
 
 ## Decision status
 
-The account lifetime and deletion targets are approved implementation defaults, but are not all implemented yet. Resend's 30-day message/log retention and US storage are known provider limits. Authentication remains disabled pending provider account/domain setup, application lifecycle implementation, actual provider-control review, and a suitable privacy notice. Reassess the policy if the service, plan, region, or applicable law changes.
+The account export endpoint and confirmation-based account deletion/anonymization hook are implemented in code but have not been exercised. Authentication remains disabled pending a settings UI, controlled test-account review, provider account/domain setup, actual provider-control review, and a suitable privacy notice. Resend's 30-day message/log retention and US storage are known provider limits. Reassess the policy if the service, plan, region, or applicable law changes.
