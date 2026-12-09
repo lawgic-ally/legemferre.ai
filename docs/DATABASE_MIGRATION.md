@@ -1,7 +1,7 @@
 # Preview database migration
 
 Updated: 9 December 2026  
-Status: the initial schema is present in the Neon preview database; the auth abuse-control migration is a separate pending step.
+Status: the initial schema and auth rate-limit migration are present in the dedicated Neon preview branch `legemferre-preview`.
 
 ## Initial schema
 
@@ -9,7 +9,7 @@ Status: the initial schema is present in the Neon preview database; the auth abu
 
 ## Auth rate-limit migration
 
-Before enabling account access, apply `drizzle/0001_auth_rate_limit.sql` to the dedicated Neon preview database only. It creates a table containing keyed digests, counters, and expiry timestamps; it does not store raw IP addresses or email addresses. The migration is idempotent. Verify the table exists afterward. Keep this table out of any production database until a separate production deployment is approved.
+`drizzle/0001_auth_rate_limit.sql` has been applied to the dedicated Neon `legemferre-preview` branch. It creates a table containing keyed digests, counters, and expiry timestamps; it does not store raw IP addresses or email addresses. The migration is idempotent. The table and expiry index were created successfully. Production remains on `main` and was not changed.
 
 ## Local generation and review
 
