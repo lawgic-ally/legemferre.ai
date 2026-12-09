@@ -1,6 +1,6 @@
 # Legem Ferre — delivery roadmap
 
-Updated: 8 December 2026  
+Updated: 9 December 2026  
 Status: active private preview; all workflow content is illustrative.
 
 ## Product guardrails
@@ -60,15 +60,17 @@ These are working defaults, not adopted rules:
 3. **Done:** Provision Neon project `neon-citizens` and dedicated `legemferre-preview` branch; apply the initial illustrative schema and seed; keep Production on Neon `main`.
 4. **In progress:** Verify database-backed public catalogue and records, then review the database-mode cutover. Fixture mode remains available as rollback; auth and writes stay disabled.
 5. **Done:** Add privacy-preserving auth rate limits and apply the idempotent limiter migration to `legemferre-preview`; Vercel Preview’s database URL is branch-scoped to `codex/private-preview`.
-6. **Done, proposed defaults:** Document account data minimization and retention targets in `docs/PRIVACY_RETENTION_POLICY.md`. These are design defaults, not verified provider configuration or a final legal policy.
-7. Select an email delivery provider, review its processing terms/region/retention, then configure only Preview secrets and disable tracking/marketing features for auth mail.
-8. Inspect and document actual Vercel, Neon, and email-provider access, logs, retention, backup, region, and billing controls. Set spend alerts/limits where available.
-9. Implement account expiry, deletion/export, token expiry, session revocation, and corresponding cleanup jobs.
-10. Exercise email verification, sign-up, sign-in, sign-out, reset, revocation, rate limits, and fail-closed behavior in Preview. Keep `AUTH_ENABLED=false` until these gates pass.
-11. Implement human discussion and proposal submission with server-side authorization and moderation/reporting controls.
-12. Implement ballots and appeals only after eligibility and ballot secrecy are reviewed.
-13. Add agent API/MCP integration, then constrained AI assistance, exports, and operational readiness.
-14. Invite a small pilot cohort and gather feedback before deciding whether to open wider.
+6. **Done:** Adopt application retention defaults and align code lifetimes: 24-hour verification links, 1-hour reset links, and 30-day renewable sessions. Account expiry/deletion and cleanup are still to be implemented.
+7. **Selected:** Resend for transactional email. Resend Free retains message content and delivery logs for 30 days and stores customer data in the US; the Ireland sending region does not provide EU data residency. Those facts and GDPR controller responsibilities are documented in `docs/PRIVACY_RETENTION_POLICY.md`.
+8. Create/confirm the Resend account, verify a dedicated sender subdomain, accept/download the DPA, review subprocessors and transfer terms, disable tracking and marketing features, and create a restricted API key. Keep all secrets Preview-only.
+9. Inspect and document actual Vercel, Neon, and Resend access, logs, retention, backup, region, and billing controls. Set spend alerts/limits where available.
+10. Implement 7-day deletion for unverified accounts, account deletion/export workflows, expiry cleanup, and operational-log/backup retention.
+11. Identify the data controller and publish privacy information covering purpose, lawful basis, rights, retention, contact/complaint route, and US transfers. Get a legal/privacy review before public account access.
+12. Exercise email verification, sign-up, sign-in, sign-out, reset, revocation, rate limits, and fail-closed behavior in Preview. Keep `AUTH_ENABLED=false` until the gates pass.
+13. Implement human discussion and proposal submission with server-side authorization and moderation/reporting controls.
+14. Implement ballots and appeals only after eligibility and ballot secrecy are reviewed.
+15. Add agent API/MCP integration, then constrained AI assistance, exports, and operational readiness.
+16. Invite a small pilot cohort and gather feedback before deciding whether to open wider.
 
 ## Deployment and repository discipline
 
