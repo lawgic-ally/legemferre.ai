@@ -1,7 +1,7 @@
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
 import { betterAuth } from "better-auth/minimal";
 import { authSchema } from "@/lib/db/schema";
-import { getDb } from "@/lib/db";
+import { getDb, getPool } from "@/lib/db";
 import { sendAuthEmail } from "@/lib/email";
 
 const secret = process.env.BETTER_AUTH_SECRET;
@@ -49,6 +49,49 @@ export const auth = betterAuth({
         subject: "Verify your Legem Ferre email",
         text: `Verify your email address to activate your account: ${url}\n\nIf you did not create an account, you can ignore this email.`,
       });
+    },
+  },
+  user: {
+    deleteUser: {
+      enabled: true,
+      sendDeleteAccountVerification: async ({ user, url }) => {
+        await sendAuthEmail({
+          to: user.email,
+          subject: "Confirm your Legem Ferre account deletion",
+          text: `Confirm deletion of your account using this one-time link: ${url}\n\nYour public contributions will remain in the standards record under a neutral “Deleted account” label. If you did not request deletion, ignore this email.`,
+        });
+      },
+      beforeDelete: async (user) => {
+        // Keep the public standards record while removing its link to the account.
+        // Auth remains disabled until email delivery and the privacy gates are complete.
+        const actorColumns = [
+          ["proposal", "creator_actor_id"],
+          ["proposal_revision", "author_actor_id"],
+          ["proposal_evidence", "added_by_actor_id"],
+          ["proposal_discussion_post", "actor_id"],
+          ["proposal_objection", "author_actor_id"],
+          ["proposal_objection_event", "actor_id"],
+          ["proposal_review", "reviewer_actor_id"],
+          ["proposal_stage_event", "actor_id"],
+        ] as const;
+        const client = await getPool().connect();
+
+        try {
+          await client.query("BEGIN");
+          for (const [table, column] of actorColumns) {
+            await client.query(
+              `UPDATE "${table}" SET "${column}" = $1 WHERE "${column}" = $2`,
+              ["deleted-account", user.id],
+            );
+          }
+          await client.query("COMMIT");
+        } catch (error) {
+          await client.query("ROLLBACK").catch(() => undefined);
+          throw error;
+        } finally {
+          client.release();
+        }
+      },
     },
   },
   session: {
