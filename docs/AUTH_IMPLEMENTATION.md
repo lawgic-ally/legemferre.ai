@@ -8,8 +8,8 @@ Branch: `codex/private-preview`
 - Better Auth is the selected human-account framework; Drizzle and PostgreSQL are the persistence layer.
 - Neon Postgres is selected for the managed database, with a separate preview branch named `legemferre-preview` for Vercel Preview. Production remains on `main`.
 - Email and password are the human sign-in method. The account name is the public nickname; email remains private.
-- Email verification is required before sign-in. Password reset uses the same private email address.
-- Passwords are configured for 12–128 characters; reset links expire after one hour and revoke existing sessions.
+- Email verification is required before sign-in. The current verification link lifetime is one hour; password reset links also expire after one hour. Reset revokes existing sessions.
+- Passwords are configured for 12–128 characters. Current sessions expire after seven days and refresh their expiry on use.
 - SMTP is configured through environment variables so the email vendor can be chosen separately.
 - The API route returns 503 unless `AUTH_ENABLED=true`. The client flag `NEXT_PUBLIC_AUTH_ENABLED=true` only changes preview copy; it does not enable the server.
 - No database or email credentials are committed. The preview currently accepts no real account data.
@@ -28,7 +28,7 @@ Branch: `codex/private-preview`
 ## Still required before accepting real accounts
 
 1. Select an email delivery provider and set `SMTP_URL` and `AUTH_EMAIL_FROM` as protected Preview environment variables.
-2. Define expiry/deletion for unverified accounts, deleted accounts, auth verifications, operational logs, and backups.
+2. Decide and implement expiry/deletion for unverified accounts, deleted accounts, auth verifications, operational logs, and backups. Current token/session lifetimes above are code settings; proposed retention targets are in `PRIVACY_RETENTION_POLICY.md` and are not yet aligned or implemented in all cases.
 3. Review Vercel and Neon logging, access, and retention settings for the privacy commitments.
 4. Verify account creation, email confirmation, sign-in, sign-out, reset, session revocation, and failure recovery before enabling participation.
 5. Keep `AUTH_ENABLED=false` and `NEXT_PUBLIC_AUTH_ENABLED=false` until the gates above are completed and reviewed.
