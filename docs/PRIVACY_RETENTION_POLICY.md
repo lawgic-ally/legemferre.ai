@@ -18,7 +18,7 @@ This policy records the current implementation target and provider-specific fact
 
 | Data | Retention / behavior |
 | --- | --- |
-| Unverified account | Delete 7 days after creation; allow the user to request a fresh verification link. Cleanup must be implemented before real account access. |
+| Unverified account | Delete 7 days after creation; allow the user to request a fresh verification link. A protected cleanup handler now exists; verify an authorized cleanup invocation before any real account access. |
 | Verification token | Single use; 24-hour expiry; delete after use or expiry cleanup. |
 | Password reset token | Single use; 1-hour expiry; delete after use or expiry cleanup. |
 | Active session | 30-day maximum lifetime with secure rotation; revoke on password reset, account deletion, and explicit sign-out. |

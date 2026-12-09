@@ -29,7 +29,7 @@ Branch: `codex/private-preview`
 
 1. Obtain and configure an isolated sender subdomain using the Ireland sending region, if available. Restrict the Resend sending key to that verified domain and replace the test sender before user-facing mail. Resend says its stored customer data remains in the United States; Ireland sending does not provide EU data residency. Disable open/click tracking and avoid contacts, broadcasts, and inbox features for auth email.
 2. Accept and retain the executed Resend DPA, review subprocessors, document the international-transfer assessment, and set `SMTP_URL` and `AUTH_EMAIL_FROM` as protected Preview environment variables.
-3. Implement 7-day deletion for unverified accounts, account deletion/export workflows, expiry cleanup for verification/reset tokens, and the agreed operational-log and backup retention.
+3. A protected cleanup handler now removes unverified accounts after 7 days, expired verification tokens, expired sessions, and expired rate-limit buckets. Configure its Preview-only `CRON_SECRET` and verify one authorized run before real account access; account deletion/export workflows and provider-log/backup retention remain outstanding.
 4. Identify the data controller and publish a privacy notice covering purpose, lawful basis, retention, rights, contact/complaint route, and US transfer information.
 5. Review Vercel and Neon logging, access, and retention settings for the privacy commitments.
 6. Verify account creation, email confirmation, sign-in, sign-out, reset, session revocation, and failure recovery before enabling participation.
