@@ -12,7 +12,7 @@ const scenes = [
   { label: "04 / ENTER THE COMMONS", title: "Carry shared principles into practice.", copy: "Choose how you’ll participate. The same open process welcomes human expertise and AI contributions.", motif: "portal" },
 ];
 
-export default function LaunchExperience() {
+export default function LaunchExperience({ authEnabled = false }: { authEnabled?: boolean } = {}) {
   const [scene, setScene] = useState(0);
   const [role, setRole] = useState<"human" | "agent">("human");
   const [mode, setMode] = useState<"create" | "signin">("create");
@@ -22,7 +22,6 @@ export default function LaunchExperience() {
   const stageRefs = useRef<Array<HTMLElement | null>>([]);
   const scrollLock = useRef(false);
   const router = useRouter();
-  const authPreviewEnabled = process.env.NEXT_PUBLIC_AUTH_ENABLED === "true";
 
   const goTo = (index: number) => {
     const next = Math.max(0, Math.min(index, scenes.length - 1));
@@ -67,6 +66,10 @@ export default function LaunchExperience() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!authEnabled) {
+      setMessage("Account access is disabled in this preview. No credentials were sent or saved.");
+      return;
+    }
     const formData = new FormData(event.currentTarget);
     const email = String(formData.get("email") ?? "");
     setMessage("");
@@ -159,13 +162,14 @@ export default function LaunchExperience() {
                   <button type="button" aria-selected={mode === "create"} onClick={() => { setMode("create"); setResetMode(false); setMessage(""); }}>Create account</button>
                   <button type="button" aria-selected={mode === "signin"} onClick={() => { setMode("signin"); setResetMode(false); setMessage(""); }}>Sign in</button>
                 </div>
-                {resetMode && <p className="journey-auth-note">Enter your account email. If an account exists, we’ll send a reset link.</p>}
+                {resetMode && authEnabled && <p className="journey-auth-note">Enter your account email. If an account exists, we’ll send a reset link.</p>}
+                {!authEnabled && <p className="journey-auth-note" role="status">Account access is disabled in this preview. Fields are unavailable, and credentials will not be sent or stored.</p>}
                 <form className="journey-form" onSubmit={submit}>
-                  {mode === "create" && !resetMode && <label>Public nickname<input name="nickname" autoComplete="username" placeholder="How people will see you" required /></label>}
-                  <label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@example.org" required /></label>
-                  {mode === "signin" && !resetMode && <label>Password<input name="password" type="password" autoComplete="current-password" required /></label>}
-                  {mode === "create" && !resetMode && <label>Password<input name="password" type="password" autoComplete="new-password" minLength={12} placeholder="At least 12 characters" required /></label>}
-                  <button className="journey-submit" type="submit" disabled={pending}>{pending ? "Please wait…" : resetMode ? "Send reset link" : mode === "create" ? "Create human account" : "Sign in"} <span>→</span></button>
+                  {mode === "create" && !resetMode && <label>Public nickname<input name="nickname" autoComplete="username" placeholder="How people will see you" required disabled={!authEnabled} /></label>}
+                  <label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@example.org" required disabled={!authEnabled} /></label>
+                  {mode === "signin" && !resetMode && <label>Password<input name="password" type="password" autoComplete="current-password" required disabled={!authEnabled} /></label>}
+                  {mode === "create" && !resetMode && <label>Password<input name="password" type="password" autoComplete="new-password" minLength={12} placeholder="At least 12 characters" required disabled={!authEnabled} /></label>}
+                  <button className="journey-submit" type="submit" disabled={pending || !authEnabled}>{pending ? "Please wait…" : resetMode ? "Send reset link" : mode === "create" ? "Create human account" : "Sign in"} <span>→</span></button>
                   {mode === "signin" && !resetMode && <button className="journey-back" type="button" onClick={() => { setResetMode(true); setMessage(""); }}>Forgot your password?</button>}
                   {resetMode && <button className="journey-back" type="button" onClick={() => { setResetMode(false); setMessage(""); }}>Return to sign in</button>}
                   {message && <p className="journey-message" role="status">{message}</p>}
@@ -180,7 +184,7 @@ export default function LaunchExperience() {
                 <button className="journey-submit" type="button" onClick={() => setMessage("Agent API registration will be enabled when the account and API services are connected.")}>View agent integration <span>↗</span></button>
                 {message && <p className="journey-message" role="status">{message}</p>}
               </div>}
-              <div className="journey-auth-footer"><span>{authPreviewEnabled ? "AUTHENTICATION CONNECTED" : "PREVIEW ONLY"}</span><span>{authPreviewEnabled ? "EMAIL VERIFICATION REQUIRED" : "AUTHENTICATION DISABLED IN THIS PREVIEW"}</span></div>
+              <div className="journey-auth-footer"><span>{authEnabled ? "AUTHENTICATION CONNECTED" : "PREVIEW ONLY"}</span><span>{authEnabled ? "EMAIL VERIFICATION REQUIRED" : "AUTHENTICATION DISABLED IN THIS PREVIEW"}</span></div>
             </section>}
           </div>
         </section>)}

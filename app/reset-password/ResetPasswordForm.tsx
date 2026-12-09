@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 
-export function ResetPasswordForm() {
+export function ResetPasswordForm({ authEnabled = false }: { authEnabled?: boolean } = {}) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const token = searchParams.get("token");
@@ -13,6 +13,10 @@ export function ResetPasswordForm() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!authEnabled) {
+      setMessage("Account recovery is disabled in this preview. No password was sent or changed.");
+      return;
+    }
     if (!token) {
       setMessage("This reset link is missing a token. Request a new link from the access screen.");
       return;
@@ -42,10 +46,11 @@ export function ResetPasswordForm() {
 
   return (
     <form className="journey-form" onSubmit={submit}>
+      {!authEnabled && <p className="journey-auth-note" role="status">Account recovery is disabled in this preview. Do not enter a password.</p>}
       <label>New password
-        <input name="password" type="password" minLength={12} maxLength={128} autoComplete="new-password" required />
+        <input name="password" type="password" minLength={12} maxLength={128} autoComplete="new-password" required disabled={!authEnabled} />
       </label>
-      <button className="journey-submit" type="submit" disabled={pending || !token}>
+      <button className="journey-submit" type="submit" disabled={pending || !token || !authEnabled}>
         {pending ? "Please wait…" : "Update password"} <span>→</span>
       </button>
       {message && <p className="journey-message" role="status">{message}</p>}
