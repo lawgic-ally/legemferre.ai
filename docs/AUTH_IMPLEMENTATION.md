@@ -8,9 +8,9 @@ Branch: `codex/private-preview`
 - Better Auth is the selected human-account framework; Drizzle and PostgreSQL are the persistence layer.
 - Neon Postgres is selected for the managed database, with a separate preview branch named `legemferre-preview` for Vercel Preview. Production remains on `main`.
 - Email and password are the human sign-in method. The account name is the public nickname; email remains private.
-- Email verification is required before sign-in. The current verification link lifetime is one hour; password reset links also expire after one hour. Reset revokes existing sessions.
-- Passwords are configured for 12–128 characters. Current sessions expire after seven days and refresh their expiry on use.
-- SMTP is configured through environment variables so the email vendor can be chosen separately.
+- Email verification is required before sign-in. Verification links expire after 24 hours; password reset links expire after one hour. Reset revokes existing sessions.
+- Passwords are configured for 12–128 characters. Sessions expire after 30 days and refresh their expiry on use.
+- Resend is selected for transactional Preview email. The app uses SMTP through Nodemailer; keep credentials in Preview-only environment variables. Provider account setup, sender-domain verification, and secret configuration are pending.
 - The API route returns 503 unless `AUTH_ENABLED=true`. The client flag `NEXT_PUBLIC_AUTH_ENABLED=true` only changes preview copy; it does not enable the server.
 - No database or email credentials are committed. The preview currently accepts no real account data.
 
@@ -27,10 +27,12 @@ Branch: `codex/private-preview`
 
 ## Still required before accepting real accounts
 
-1. Select an email delivery provider and set `SMTP_URL` and `AUTH_EMAIL_FROM` as protected Preview environment variables.
-2. Decide and implement expiry/deletion for unverified accounts, deleted accounts, auth verifications, operational logs, and backups. Current token/session lifetimes above are code settings; proposed retention targets are in `PRIVACY_RETENTION_POLICY.md` and are not yet aligned or implemented in all cases.
-3. Review Vercel and Neon logging, access, and retention settings for the privacy commitments.
-4. Verify account creation, email confirmation, sign-in, sign-out, reset, session revocation, and failure recovery before enabling participation.
-5. Keep `AUTH_ENABLED=false` and `NEXT_PUBLIC_AUTH_ENABLED=false` until the gates above are completed and reviewed.
+1. Configure Resend on an isolated sender subdomain using the Ireland sending region, if available. Resend says its stored customer data remains in the United States; Ireland sending does not provide EU data residency. Disable open/click tracking and avoid contacts, broadcasts, and inbox features for auth email.
+2. Accept and retain the executed Resend DPA, review subprocessors, document the international-transfer assessment, and set `SMTP_URL` and `AUTH_EMAIL_FROM` as protected Preview environment variables.
+3. Implement 7-day deletion for unverified accounts, account deletion/export workflows, expiry cleanup for verification/reset tokens, and the agreed operational-log and backup retention.
+4. Identify the data controller and publish a privacy notice covering purpose, lawful basis, retention, rights, contact/complaint route, and US transfer information.
+5. Review Vercel and Neon logging, access, and retention settings for the privacy commitments.
+6. Verify account creation, email confirmation, sign-in, sign-out, reset, session revocation, and failure recovery before enabling participation.
+7. Keep `AUTH_ENABLED=false` and `NEXT_PUBLIC_AUTH_ENABLED=false` until these gates are completed and reviewed.
 
-The application intentionally remains read-only in preview until these gates are complete.
+The application intentionally remains read-only in preview until these gates are complete. Resend's provider retention is documented in `PRIVACY_RETENTION_POLICY.md`; vendor compliance does not itself make the platform GDPR-compliant.
