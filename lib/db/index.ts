@@ -4,7 +4,7 @@ import * as schema from "./schema";
 
 const globalForDb = globalThis as unknown as { legemFerrePgPool?: Pool };
 
-export function getDb() {
+export function getPool() {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) {
     throw new Error("DATABASE_URL is not configured for this environment.");
@@ -20,5 +20,9 @@ export function getDb() {
     });
 
   globalForDb.legemFerrePgPool = pool;
-  return drizzle(pool, { schema });
+  return pool;
+}
+
+export function getDb() {
+  return drizzle(getPool(), { schema });
 }
