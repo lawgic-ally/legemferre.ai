@@ -194,11 +194,12 @@ export default function Home() {
             <div className="section-label"><span>05</span> HELP SHAPE WHAT COMES NEXT</div>
             <h2>Better standards<br />start with <em>better questions.</em></h2>
             <p>
-              We’re building the first public proposal and governance process now.
-              Bring your expertise, concerns, and hard questions to the work.
+              The public proposal and governance process are in development. This
+              protected preview is for review only; the examples are illustrative,
+              and account participation is not open yet.
             </p>
-            <a className="button button-light" href="/join">
-              Create an account <Arrow />
+            <a className="button button-light" href="/standards">
+              Browse standards <Arrow />
             </a>
             <a className="text-link participate-github" href="https://github.com/lawgic-ally/legemferre.ai">Follow the project on GitHub <Arrow diagonal /></a>
           </div>

@@ -44,7 +44,7 @@ export default function NewProposalPage() {
               <div className="section-label"><span>START WITH THE PROBLEM</span> PROPOSAL BUILDER / PROTOTYPE</div>
               <h1>Make a case<br /><em>for a better standard.</em></h1>
               <p>This structured draft helps reviewers understand what needs to change, what you propose, and who may be affected. You can revise it before anything is submitted.</p>
-              <div className="builder-account-gate"><strong>Account required to submit.</strong> In the working platform, sign-in will be required to create, discuss, and vote. This prototype does not create an account or submit your draft. <Link href="/join">View account access →</Link></div>
+              <div className="builder-account-gate"><strong>Participation is not open in this Preview.</strong> The prototype does not create accounts or submit drafts. You can explore the public records while account access is being prepared.</div>
             </div>
 
             <form className="builder-form" onSubmit={handlePreview}>
