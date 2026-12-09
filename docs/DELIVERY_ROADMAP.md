@@ -15,6 +15,10 @@ Status: active private preview; all workflow content is illustrative.
 - Treat email, security logs, IP data, contributions, and account metadata as potentially personal data. Minimize collection and retention.
 - Prototype records must be labeled illustrative until actual community activity exists.
 
+## Current operator decision
+
+For the closed Preview, the founder intends to operate Legem Ferre personally. This is a project-stage choice, not a public account launch. Before collecting real user account data, finalize the controller identity and contact details, lawful bases, privacy notice, processor terms, and data-rights process. No entity is required merely to keep this closed Preview running; reconsider organizational form before a broader public launch.
+
 ## Delivery phases
 
 | Phase | Goal | Deliverables | Exit criteria |
