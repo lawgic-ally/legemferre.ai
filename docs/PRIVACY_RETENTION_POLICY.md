@@ -56,4 +56,4 @@ Before accepting real accounts:
 
 ## Decision status
 
-The account export endpoint and confirmation-based account deletion/anonymization hook are implemented in code but have not been exercised. Authentication remains disabled pending a settings UI, controlled test-account review, provider account/domain setup, actual provider-control review, and a suitable privacy notice. Resend's 30-day message/log retention and US storage are known provider limits. Reassess the policy if the service, plan, region, or applicable law changes.
+The account export endpoint and confirmation-based account deletion/anonymization hook are implemented in code but have not been exercised. The privacy settings and deletion-complete pages are present in code. Authentication remains disabled pending controlled test-account review, provider account/domain setup, actual provider-control review, and a suitable privacy notice. Resend's 30-day message/log retention and US storage are known provider limits. Reassess the policy if the service, plan, region, or applicable law changes.
