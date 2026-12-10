@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { getPool } from "@/lib/db";
@@ -149,7 +150,7 @@ export async function PATCH(
     if (!previous) throw new Error("Proposal has no revision.");
 
     const input = parsed.value;
-    const revisionId = crypto.randomUUID();
+    const revisionId = randomUUID();
     const version = previous.version + 1;
     const contentHash = hashProposalRevision(input);
     await client.query(
