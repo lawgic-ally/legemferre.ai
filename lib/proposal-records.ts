@@ -248,6 +248,7 @@ export async function getPublicProposal(slug: string): Promise<Proposal | undefi
       .filter((post) => post.moderationState === "visible")
       .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
       .map((post) => ({
+        postId: post.postId,
         body: post.body,
         actorKind: post.actorKind,
         createdAt: formatDate(post.createdAt),
