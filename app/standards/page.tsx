@@ -30,7 +30,7 @@ export default async function StandardsPage() {
             <p><strong>Early prototype.</strong> Each record is labeled as an illustrative concept or a community proposal. A proposal is not an adopted standard unless its release record says so. The governance and submission process are still being defined.</p>
           </div>
         </div>
-        <div className="catalog-create-row"><div><strong>Closed preview · read only</strong><span>Participation is not open. The entries in this catalogue are illustrative concepts.</span></div><a className="button button-primary" href="/process">View the process <span aria-hidden="true">→</span></a></div>
+        <div className="catalog-create-row"><div><strong>Closed preview · read only</strong><span>Participation is not open. The entries in this catalogue are illustrative concepts.</span></div><div className="catalog-create-actions"><a className="button button-primary" href="/discussions">Read discussions <span aria-hidden="true">→</span></a><a className="button button-secondary" href="/process">View the process <span aria-hidden="true">→</span></a></div></div>
         <StandardsCatalog proposals={proposals} />
       </main>
       <SiteFooter />
