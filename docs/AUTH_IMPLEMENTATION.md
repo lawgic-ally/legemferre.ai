@@ -1,6 +1,6 @@
 # Authentication implementation notes
 
-Updated: 9 December 2026  
+Updated: 10 December 2026  
 Branch: `codex/private-preview`
 
 ## Current code
@@ -25,7 +25,7 @@ Branch: `codex/private-preview`
 - Current starting limits: 30 POSTs per network prefix per 15 minutes; per email, 10 sign-in attempts per 15 minutes, 4 sign-ups per hour, and 3 password-reset or verification-email requests per hour.
 - Limits apply before the Better Auth handler. If trusted network data, the database, or the limiter table is unavailable, the route fails closed with a generic 503. Rejected traffic receives a generic 429 and `Retry-After`.
 - The table and expiry index from `drizzle/0001_auth_rate_limit.sql` are applied to the dedicated Neon `legemferre-preview` branch. Do not apply them to production.
-- Vercel and Neon operational logging and backup retention still need review before accepting real accounts; application-level HMAC buckets do not control provider logs.
+- Provider review on 10 December 2026: all visible Vercel variables are Preview-scoped. The app-owned `DATABASE_URL` is restricted to `codex/private-preview`; Neon integration also supplies an overlapping Preview `DATABASE_URL` with no visible Git-branch scope. Confirm effective precedence and target for each deployment without revealing values. Neon `legemferre-preview` is unprotected, set to never expire, and currently shows approximately six hours of point-in-time restore history; no child-branch snapshots or schedule are available. This is below the former 7-day target. Application-level HMAC buckets do not control provider logs or backup retention.
 
 ## Still required before accepting real accounts
 
@@ -33,7 +33,7 @@ Branch: `codex/private-preview`
 2. Accept and retain the executed Resend DPA, review subprocessors, document the international-transfer assessment, and set `SMTP_URL` and `AUTH_EMAIL_FROM` as protected Preview environment variables.
 3. A protected cleanup handler now removes unverified accounts after 7 days, expired verification tokens, expired sessions, and expired rate-limit buckets. Configure its Preview-only `CRON_SECRET` and verify one authorized run before real account access; account deletion/export workflows and provider-log/backup retention remain outstanding.
 4. Identify the data controller and publish a privacy notice covering purpose, lawful basis, retention, rights, contact/complaint route, and US transfer information.
-5. Review Vercel and Neon logging, access, and retention settings for the privacy commitments.
+5. Resolve the overlapping Preview `DATABASE_URL` mapping and confirm every preview deployment resolves to the dedicated Neon `legemferre-preview` branch; do not reveal or copy secret values. Review Vercel and Neon logging, access, region, backup, branch-expiry, and billing controls. Decide whether the Free-plan six-hour restore window is acceptable before real accounts.
 6. Verify account creation, email confirmation, sign-in, sign-out, reset, session revocation, and failure recovery before enabling participation.
 7. Keep `AUTH_ENABLED=false` and `NEXT_PUBLIC_AUTH_ENABLED=false` until these gates are completed and reviewed.
 
