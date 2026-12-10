@@ -26,7 +26,12 @@ This policy records the current implementation target and provider-specific fact
 | Deleted account | After an authenticated request and confirmation email, delete the account and cascaded sessions/linked identities; replace its actor IDs in public records with the neutral `deleted-account` label. Public contribution text and audit history remain. Provider backups may retain deleted rows for the documented provider period. |
 | Account export | On-demand JSON download; served with `no-store` and not stored by the app. Includes account/profile data, session dates without tokens, and authored public records; omits password verifiers, session/verification/reset tokens, provider tokens, and rate-limit digests. |
 | Auth/security application logs | Do not log request bodies, passwords, tokens, raw IP addresses, or email addresses. Retain minimized operational/security events for at most 30 days, then delete or aggregate. |
+| Provider runtime logs and monitoring | Vercel Hobby runtime logs: 1 hour of log retention. Neon Free monitoring metrics: 1 day. These provider-level records are outside the app’s deletion controls. |
 | Neon Preview branch | Observed Free-plan restore history: approximately 6 hours; no snapshots or snapshot schedule are available for this child branch. The branch is unprotected and set to never expire. Recovery therefore falls short of the former 7-day target; accounts remain disabled until a suitable recovery plan is reviewed. |
+
+## Provider access and regional controls
+
+Neon project `neon-citizens` is in AWS Europe Central 1 (Frankfurt). Its public internet endpoint is enabled and currently permits connections from any IP address with valid credentials. IP allowlisting and VPC access are unavailable on the current Free plan. This is acceptable only for the closed Preview with accounts disabled and secrets kept server-side; before real accounts, reassess network isolation or upgrade options and verify credential rotation/access procedures. Vercel Hobby runtime log retention is 1 hour; Vercel runtime log details can include request metadata such as user agent. The Vercel Function execution region has not yet been confirmed.
 
 ## Resend retention and transfer facts
 
