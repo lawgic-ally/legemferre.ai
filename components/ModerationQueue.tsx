@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-type Pending = { slug: string; reference: string; postId: string; actorId: string; createdAt: string; body: string };
-type Report = { id: string; slug: string; reference: string; postId: string; category: string; details: string | null; createdAt: string; state: string | null; reviewReason: string | null };
+type Pending = { slug: string; reference: string; postId: string; createdAt: string; body: string };
+type Report = { id: string; slug: string; reference: string; postId: string; category: string; details: string | null; createdAt: string; state: string | null; reviewReason: string | null; reportedPostBody: string; postModerationState: string };
 
 export default function ModerationQueue() {
   const [pending, setPending] = useState<Pending[]>([]);
@@ -57,7 +57,7 @@ export default function ModerationQueue() {
     <h2>Posts awaiting review ({pending.length})</h2>
     {!pending.length && <p>No posts are waiting.</p>}
     {pending.map((post) => <article key={post.postId} className="moderation-card">
-      <small>{post.reference} · {post.slug} · contributor {post.actorId}</small>
+      <small>{post.reference} · {post.slug} · submitted {new Date(post.createdAt).toLocaleString()}</small>
       <p className="moderation-body">{post.body}</p>
       <label>Decision reason<textarea value={reasons[post.postId] ?? ""} onChange={(e) => setReasons((r) => ({ ...r, [post.postId]: e.target.value }))} maxLength={1000} rows={2} /></label>
       <div className="moderation-actions">
@@ -69,7 +69,7 @@ export default function ModerationQueue() {
     {!reports.length && <p>No reports have been filed.</p>}
     {reports.map((report) => <article key={report.id} className="moderation-card">
       <small>{report.reference} · {report.slug} · {report.category} · {new Date(report.createdAt).toLocaleString()}</small>
-      <p>{report.details || "No additional details."}</p>
+      <p><strong>Reported post ({report.postModerationState}):</strong></p><blockquote className="moderation-body">{report.reportedPostBody}</blockquote><p>{report.details || "No additional details."}</p><a href={`/proposals/${encodeURIComponent(report.slug)}`} target="_blank" rel="noreferrer">Open proposal context ↗</a>
       <p>Current report status: {report.state ?? "new"}</p>
       {report.reviewReason && <p>Previous decision: {report.reviewReason}</p>}
       <label>Decision reason<textarea value={reasons[report.id] ?? ""} onChange={(e) => setReasons((r) => ({ ...r, [report.id]: e.target.value }))} maxLength={1000} rows={2} /></label>
