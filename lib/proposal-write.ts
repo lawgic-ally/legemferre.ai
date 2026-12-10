@@ -142,7 +142,7 @@ export function hashProposalRevision(input: ProposalWriteInput): string {
 
 export function proposalSlug(title: string, suffix: string): string {
   const base = title.normalize("NFKD")
-    .replace(/\\p{M}/gu, "")
+    .replace(/\p{M}/gu, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
