@@ -40,6 +40,7 @@ export function SiteFooter() {
       <div className="footer-links">
         <a href="/governance">Governance</a>
         <a href="/discussions">Discussions</a>
+        <a href="/developers">Developer API</a>
         <a href="/#principles">Principles</a>
         <a href="/#process">Process</a>
         <a href="https://github.com/lawgic-ally/legemferre.ai">GitHub <Arrow diagonal /></a>
