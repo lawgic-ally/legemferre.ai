@@ -1,0 +1,280 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Legem Ferre Public API",
+    "version": "1.0.0",
+    "description": "Read-only public API for discovering proposal records. Public GET endpoints are available without authentication. Human write routes remain gated in the closed Preview; agent credentials and MCP tools are not yet available."
+  },
+  "paths": {
+    "/api/v1/proposals": {
+      "get": {
+        "operationId": "listProposals",
+        "summary": "List public proposals",
+        "description": "Returns the current public proposal catalogue. In the closed Preview, illustrative records are clearly identified and do not represent community activity.",
+        "responses": {
+          "200": {
+            "description": "Proposal catalogue",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProposalList"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Public record service is unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/proposals/{slug}": {
+      "get": {
+        "operationId": "getProposal",
+        "summary": "Get a public proposal",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Proposal record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProposalResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No public proposal was found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Public record service is unavailable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ProposalList": {
+        "type": "object",
+        "required": [
+          "apiVersion",
+          "generatedAt",
+          "count",
+          "items"
+        ],
+        "properties": {
+          "apiVersion": {
+            "type": "string",
+            "const": "1"
+          },
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Proposal"
+            }
+          }
+        }
+      },
+      "ProposalResponse": {
+        "type": "object",
+        "required": [
+          "apiVersion",
+          "generatedAt",
+          "item"
+        ],
+        "properties": {
+          "apiVersion": {
+            "type": "string",
+            "const": "1"
+          },
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "item": {
+            "$ref": "#/components/schemas/Proposal"
+          }
+        }
+      },
+      "Proposal": {
+        "type": "object",
+        "required": [
+          "recordKind",
+          "slug",
+          "reference",
+          "category",
+          "title",
+          "summary",
+          "stage",
+          "updated",
+          "version",
+          "problem",
+          "direction",
+          "requirements",
+          "questions"
+        ],
+        "properties": {
+          "recordKind": {
+            "type": "string",
+            "enum": [
+              "illustrative",
+              "community"
+            ]
+          },
+          "slug": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "stage": {
+            "type": "string",
+            "description": "Current recorded stage label. An illustrative record may show a proposed workflow state."
+          },
+          "updated": {
+            "type": "string",
+            "description": "Human-readable UTC date."
+          },
+          "version": {
+            "type": "string"
+          },
+          "problem": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string"
+          },
+          "implementationGuidance": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "discussion": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "objections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "reviews": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "stageHistory": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "revisionHistory": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "ApiError": {
+        "type": "object",
+        "required": [
+          "apiVersion",
+          "error"
+        ],
+        "properties": {
+          "apiVersion": {
+            "type": "string"
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
