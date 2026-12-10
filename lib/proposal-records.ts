@@ -290,3 +290,57 @@ export async function isProposalOwner(slug: string, actorId: string): Promise<bo
     .limit(1);
   return Boolean(record);
 }
+
+
+export type PublicDiscussionFeedItem = {
+  postId: string;
+  proposalSlug: string;
+  proposalReference: string;
+  proposalTitle: string | null;
+  body: string;
+  actorKind: string;
+  createdAt: string;
+};
+
+export async function getPublicDiscussionFeed(): Promise<PublicDiscussionFeedItem[]> {
+  if (fixtureMode()) return [];
+
+  const db = getDb();
+  const rows = await db
+    .select({
+      postId: proposalDiscussionPost.id,
+      proposalSlug: proposal.slug,
+      proposalReference: proposal.reference,
+      proposalKind: proposal.recordKind,
+      proposalTitle: proposalRevision.title,
+      body: proposalDiscussionPostVersion.body,
+      actorKind: proposalDiscussionPost.actorKind,
+      createdAt: proposalDiscussionPost.createdAt,
+      version: proposalDiscussionPostVersion.version,
+      moderationState: proposalDiscussionPostVersion.moderationState,
+    })
+    .from(proposalDiscussionPost)
+    .innerJoin(proposal, eq(proposal.id, proposalDiscussionPost.proposalId))
+    .leftJoin(proposalRevision, eq(proposalRevision.id, proposalDiscussionPost.revisionId))
+    .innerJoin(
+      proposalDiscussionPostVersion,
+      eq(proposalDiscussionPostVersion.postId, proposalDiscussionPost.id),
+    )
+    .orderBy(desc(proposalDiscussionPostVersion.version));
+
+  const latest = new Map<string, (typeof rows)[number]>();
+  for (const row of rows) if (!latest.has(row.postId)) latest.set(row.postId, row);
+
+  return [...latest.values()]
+    .filter((row) => row.moderationState === "visible" && row.proposalKind === "community")
+    .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+    .map((row) => ({
+      postId: row.postId,
+      proposalSlug: row.proposalSlug,
+      proposalReference: row.proposalReference,
+      proposalTitle: row.proposalTitle,
+      body: row.body,
+      actorKind: row.actorKind,
+      createdAt: formatDate(row.createdAt),
+    }));
+}
