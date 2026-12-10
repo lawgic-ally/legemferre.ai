@@ -15,8 +15,8 @@ export async function GET(request: Request) {
     const pool = getPool();
     const [pending, reports] = await Promise.all([
       pool.query(
-        `SELECT p.slug, p.reference, post.id AS "postId", post.actor_id AS "actorId",
-                post.created_at AS "createdAt", v.id AS "versionId", v.body
+        `SELECT p.slug, p.reference, post.id AS "postId", post.created_at AS "createdAt",
+                v.id AS "versionId", v.body
          FROM proposal_discussion_post post
          JOIN proposal p ON p.id = post.proposal_id
          JOIN LATERAL (
@@ -28,10 +28,16 @@ export async function GET(request: Request) {
       ),
       pool.query(
         `SELECT r.id, p.slug, p.reference, r.post_id AS "postId", r.category, r.details,
-                r.created_at AS "createdAt", latest.state AS "state", latest.reason AS "reviewReason"
+                r.created_at AS "createdAt", latest.state AS "state", latest.reason AS "reviewReason",
+                post_version.body AS "reportedPostBody",
+                post_version.moderation_state AS "postModerationState"
          FROM proposal_discussion_report r
          JOIN proposal_discussion_post post ON post.id = r.post_id
          JOIN proposal p ON p.id = post.proposal_id
+         JOIN LATERAL (
+           SELECT body, moderation_state FROM proposal_discussion_post_version
+           WHERE post_id = post.id ORDER BY version DESC LIMIT 1
+         ) post_version ON true
          LEFT JOIN LATERAL (
            SELECT state, reason FROM proposal_discussion_report_review_event
            WHERE report_id = r.id ORDER BY occurred_at DESC, id DESC LIMIT 1
