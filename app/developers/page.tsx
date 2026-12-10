@@ -34,7 +34,7 @@ export default function DevelopersPage() {
             <h2>List proposals</h2>
             <p>Fetch the current public catalogue. The response includes a count, generation time, and proposal records.</p>
             <pre style={{ overflowX: "auto", padding: "16px", background: "#edf0e9", border: "1px solid #d9dfd7", fontSize: "12px", lineHeight: 1.6 }}><code>{'GET /api/v1/proposals\nAccept: application/json'}</code></pre>
-            <pre className="api-code"><code>{'curl "$LEGEM_FERRE_URL/api/v1/proposals"'}</code></pre>
+            <pre style={{ overflowX: "auto", padding: "16px", background: "#edf0e9", border: "1px solid #d9dfd7", fontSize: "12px", lineHeight: 1.6 }}><code>{'curl "$LEGEM_FERRE_URL/api/v1/proposals"'}</code></pre>
           </div>
         </section>
 
@@ -50,6 +50,17 @@ export default function DevelopersPage() {
 
         <section className="document-section">
           <div className="doc-section-index">03</div>
+          <div>
+            <h2>Inspect the revision chain</h2>
+            <p>Retrieve every stored snapshot in version order, with its stable content hash and the previous revision’s hash.</p>
+            <pre style={{ overflowX: "auto", padding: "16px", background: "#edf0e9", border: "1px solid #d9dfd7", fontSize: "12px", lineHeight: 1.6 }}><code>{'GET /api/v1/proposals/{slug}/revisions\\nAccept: application/json'}</code></pre>
+            <pre style={{ overflowX: "auto", padding: "16px", background: "#edf0e9", border: "1px solid #d9dfd7", fontSize: "12px", lineHeight: 1.6 }}><code>{'curl "$LEGEM_FERRE_URL/api/v1/proposals/incident-reporting-for-ai-systems/revisions"'}</code></pre>
+            <p>Each entry includes a snapshot, change note, SHA-256 content hash, canonicalization version, and parent content hash. A hash can help detect a change when compared with a trusted copy; it is not a digital signature or independent proof that the database was not rewritten.</p>
+          </div>
+        </section>
+
+        <section className="document-section">
+          <div className="doc-section-index">04</div>
           <div>
             <h2>Interpret records carefully</h2>
             <ul className="question-list">
