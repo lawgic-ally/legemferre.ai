@@ -41,7 +41,7 @@ function requirementsList(value: unknown): ProposalRequirement[] | null {
     if (typeof item === "string") {
       const text = cleanText(item, 8, 1200);
       if (!text) return null;
-      values.push({ key: `requirement-${index + 1}`, text });
+      values.push({ key: `requirement-${String(index + 1).padStart(3, "0")}`, text });
       continue;
     }
     if (!item || typeof item !== "object" || Array.isArray(item)) return null;
@@ -132,7 +132,6 @@ function canonicalize(value: unknown): string {
 
 export function hashProposalRevision(input: ProposalWriteInput): string {
   const canonical = canonicalize({
-    canonicalizationVersion: 1,
     title: input.title,
     summary: input.summary,
     category: input.category,
