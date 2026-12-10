@@ -12,7 +12,7 @@ Vercel Authentication is enabled for project deployments with **Require Log In**
 
 ## Provider network and logging posture
 
-The Neon project region is AWS Europe Central 1 (Frankfurt). The Preview database’s public endpoint allows clients from any IP with valid credentials. IP allowlists and VPC access are unavailable on the current Free plan. Keep database credentials server-side and account access disabled; review an allowlist-capable plan or network architecture before real accounts. Vercel Hobby runtime logs are retained for 1 hour; request details may include metadata such as user agent. Neon Free monitoring metrics are retained for 1 day. The Vercel Function execution region remains unconfirmed.
+The Neon project region is AWS Europe Central 1 (Frankfurt). The Preview database’s public endpoint allows clients from any IP with valid credentials. IP allowlists and VPC access are unavailable on the current Free plan. Keep database credentials server-side and account access disabled; review an allowlist-capable plan or network architecture before real accounts. Vercel Hobby runtime logs are retained for 1 hour; request details may include metadata such as user agent. Neon Free monitoring metrics are retained for 1 day. Vercel Functions execute in Europe fra1 (Frankfurt), matching the Neon Preview database region (AWS Europe Central 1). This keeps the app-to-database runtime path within Frankfurt; it does not establish EU-only processing for other provider services.
 
 ## Browser security headers
 
