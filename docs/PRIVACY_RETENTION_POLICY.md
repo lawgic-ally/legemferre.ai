@@ -1,6 +1,6 @@
 # Privacy and retention policy for account preview
 
-Updated: 9 December 2026  
+Updated: 10 December 2026  
 Status: adopted implementation defaults for private Preview; provider account and DNS setup remain pending. Recheck before accepting real accounts.
 
 This policy records the current implementation target and provider-specific facts. It is an engineering policy, not legal advice or a guarantee of GDPR compliance. Legem Ferre remains responsible for choosing and documenting its lawful basis, giving users the required privacy information, handling rights requests, and assessing the processing and any international transfers.
@@ -26,7 +26,7 @@ This policy records the current implementation target and provider-specific fact
 | Deleted account | After an authenticated request and confirmation email, delete the account and cascaded sessions/linked identities; replace its actor IDs in public records with the neutral `deleted-account` label. Public contribution text and audit history remain. Provider backups may retain deleted rows for the documented provider period. |
 | Account export | On-demand JSON download; served with `no-store` and not stored by the app. Includes account/profile data, session dates without tokens, and authored public records; omits password verifiers, session/verification/reset tokens, provider tokens, and rate-limit digests. |
 | Auth/security application logs | Do not log request bodies, passwords, tokens, raw IP addresses, or email addresses. Retain minimized operational/security events for at most 30 days, then delete or aggregate. |
-| Neon backups | Target 7 days for Preview, subject to the actual plan controls and documented recovery requirements. Record any provider minimum and deletion lag. |
+| Neon Preview branch | Observed Free-plan restore history: approximately 6 hours; no snapshots or snapshot schedule are available for this child branch. The branch is unprotected and set to never expire. Recovery therefore falls short of the former 7-day target; accounts remain disabled until a suitable recovery plan is reviewed. |
 
 ## Resend retention and transfer facts
 
@@ -47,8 +47,8 @@ Before accepting real accounts:
 1. Identify the data controller and publish its name/contact details, purposes, lawful bases, retention periods, data-subject rights, complaint route, and US transfer information in a privacy notice.
 2. Accept and retain the executed Resend DPA; review its subprocessors and change-notice process; document the transfer mechanism and a transfer-impact assessment where appropriate.
 3. Confirm Vercel and Neon access is limited to maintainers who need it, and review audit/access logs.
-4. Inspect request, function, database, backup, and branch retention controls; record actual values and any non-configurable provider retention.
-5. Confirm Preview secrets are scoped only to `codex/private-preview` and Production is not using the Preview database URL.
+4. Inspect request, function, database, backup, and branch retention controls; record actual values and any non-configurable provider retention. Current Neon Preview observation: Free plan, approximately 6-hour point-in-time restore history, no snapshots/schedule for this child branch, unprotected, and never expires. Reassess recovery options before real accounts.
+5. Vercel currently shows all visible variables in the Preview environment. App-owned `DATABASE_URL` is branch-scoped to `codex/private-preview`; Neon integration also supplies a Preview `DATABASE_URL` without a visible Git-branch scope. Confirm variable precedence and the effective database branch for each preview deployment without exposing or copying secret values; confirm Production is not using the Preview URL.
 6. Configure Resend on an isolated sender subdomain, select Ireland for sending where available, and disable open/click tracking, broadcasts, contacts, and inbox features.
 7. Use a scoped API key, set a usage/budget alert where available, and confirm the free-plan limit and overage behavior before sending.
 8. Implement account expiry/deletion and rights workflows; verify that logs and backups follow the documented limits.
@@ -56,4 +56,4 @@ Before accepting real accounts:
 
 ## Decision status
 
-The account export endpoint and confirmation-based account deletion/anonymization hook are implemented in code but have not been exercised. The privacy settings and deletion-complete pages are present in code. Authentication remains disabled pending controlled test-account review, provider account/domain setup, actual provider-control review, and a suitable privacy notice. Resend's 30-day message/log retention and US storage are known provider limits. Reassess the policy if the service, plan, region, or applicable law changes.
+The account export endpoint and confirmation-based account deletion/anonymization hook are implemented in code but have not been exercised. Provider review on 10 December 2026 confirmed Vercel's visible variables are Preview-only, with an overlapping integration-provided `DATABASE_URL` still requiring precedence/target verification. Neon Preview is on Free with approximately six hours of restore history and no child-branch snapshots or schedule. The privacy settings and deletion-complete pages are present in code. Authentication remains disabled pending controlled test-account review, provider account/domain setup, actual provider-control review, and a suitable privacy notice. Resend's 30-day message/log retention and US storage are known provider limits. Reassess the policy if the service, plan, region, or applicable law changes.
