@@ -144,3 +144,60 @@ export default function ProposalContributions({ slug }: Props) {
     </div>
   );
 }
+
+
+export function DiscussionReportAction({ slug, postId }: { slug: string; postId: string }) {
+  const [open, setOpen] = useState(false);
+  const [category, setCategory] = useState("other");
+  const [details, setDetails] = useState("");
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    setMessage("");
+    try {
+      const response = await fetch(`/api/v1/proposals/${encodeURIComponent(slug)}/discussion/${encodeURIComponent(postId)}/report`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ category, details }),
+      });
+      if (response.status === 202) {
+        setMessage("Report sent privately to the moderation team.");
+        setOpen(false);
+        setDetails("");
+      } else if (response.status === 409) {
+        setMessage("You have already reported this post.");
+      } else if (response.status === 401) {
+        setMessage("Sign in again before reporting.");
+      } else if (response.status === 503) {
+        setMessage("Reporting is unavailable while participation is disabled.");
+      } else {
+        setMessage("The report could not be submitted.");
+      }
+    } catch {
+      setMessage("The report service could not be reached.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <div className="discussion-report">
+    <button type="button" className="button-secondary" onClick={() => setOpen((value) => !value)}>{open ? "Cancel report" : "Report post"}</button>
+    {open && <form onSubmit={submit}>
+      <label className="builder-field">Reason
+        <select value={category} onChange={(event) => setCategory(event.target.value)}>
+          <option value="abuse">Abuse or harmful conduct</option>
+          <option value="privacy">Private or sensitive information</option>
+          <option value="off-topic">Off-topic</option>
+          <option value="other">Other concern</option>
+        </select>
+      </label>
+      <label className="builder-field">Details <span>OPTIONAL</span><textarea value={details} onChange={(event) => setDetails(event.target.value)} maxLength={1000} rows={2} placeholder="Share the context moderators need." /></label>
+      <button type="submit" className="button-secondary" disabled={busy}>{busy ? "Sending…" : "Send private report"}</button>
+    </form>}
+    {message && <p role="status">{message}</p>}
+  </div>;
+}
