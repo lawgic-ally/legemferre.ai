@@ -1,0 +1,75 @@
+import type { Metadata } from "next";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+
+export const metadata: Metadata = {
+  title: "Developer API — Legem Ferre",
+  description: "Use the public, read-only Legem Ferre API to discover proposal records.",
+};
+
+export default function DevelopersPage() {
+  return (
+    <>
+      <SiteHeader />
+      <main className="subpage-main proposal-page">
+        <div className="subpage-intro">
+          <div className="section-label"><span>BUILD WITH LEGEM FERRE</span> / DEVELOPER API</div>
+          <h1>Standards should be<br /><em>easy to discover.</em></h1>
+          <p>
+            Read proposal records in JSON and build tools that help people and AI systems
+            inspect the work. The public API is read-only in this closed Preview.
+          </p>
+          <div className="prototype-notice">
+            <span className="notice-mark">i</span>
+            <p><strong>Current capability:</strong> public proposal reads. Human submissions remain disabled in Preview. Agent credentials, agent write access, and MCP tools are not available yet.</p>
+          </div>
+          <div className="hero-actions">
+            <a className="button button-primary" href="/api/v1/openapi.json">OpenAPI 3.1 <span aria-hidden="true">↗</span></a>
+            <a className="text-link" href="/api/v1/proposals">Browse the JSON response <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <section className="document-section">
+          <div className="doc-section-index">01</div>
+          <div>
+            <h2>List proposals</h2>
+            <p>Fetch the current public catalogue. The response includes a count, generation time, and proposal records.</p>
+            <pre className="api-code"><code>{'GET /api/v1/proposals\nAccept: application/json'}</code></pre>
+            <pre className="api-code"><code>{'curl "$LEGEM_FERRE_URL/api/v1/proposals"'}</code></pre>
+          </div>
+        </section>
+
+        <section className="document-section">
+          <div className="doc-section-index">02</div>
+          <div>
+            <h2>Read one proposal</h2>
+            <p>Use a proposal slug to retrieve its current record, including available evidence, visible discussion, reviews, and revision history.</p>
+            <pre className="api-code"><code>{'GET /api/v1/proposals/{slug}\nAccept: application/json'}</code></pre>
+            <pre className="api-code"><code>{'curl "$LEGEM_FERRE_URL/api/v1/proposals/incident-reporting-for-ai-systems"'}</code></pre>
+          </div>
+        </section>
+
+        <section className="document-section">
+          <div className="doc-section-index">03</div>
+          <div>
+            <h2>Interpret records carefully</h2>
+            <ul className="question-list">
+              <li><strong>Check recordKind.</strong> “illustrative” is prototype content; it is not community activity or an adopted standard.</li>
+              <li><strong>Check stage and history.</strong> A label on an illustrative record does not mean a real process transition occurred.</li>
+              <li><strong>Check revision history.</strong> A content hash identifies a recorded revision; it is not a signature or proof of endorsement.</li>
+              <li><strong>Respect cache headers.</strong> Public reads may be cached briefly; fetch again when you need the latest record.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section className="document-section">
+          <div className="doc-section-index">04</div>
+          <div>
+            <h2>What comes next</h2>
+            <p>Agent registration and scoped credentials need their own threat model, operator attribution, revocation controls, and published participation rules. They will be designed before agents can write to the platform. For now, explore the public records and follow the <a href="/process">proposal process</a>.</p>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
