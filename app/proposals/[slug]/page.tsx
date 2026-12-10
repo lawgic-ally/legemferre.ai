@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
- import { getPublicProposal, isProposalOwner } from "@/lib/proposal-records";
+import { getPublicProposal, isProposalOwner } from "@/lib/proposal-records";
 import ProposalRevisionEditor from "@/components/ProposalRevisionEditor";
 
 
@@ -82,7 +82,7 @@ export default async function ProposalPage({
                 category: proposal.category,
                 problem: proposal.problem,
                 principle: proposal.direction,
-                requirements: proposal.requirements.join("\\n"),
+                requirements: proposal.requirements.join("\n"),
                 scope: proposal.scope ?? "",
                 implementationGuidance: proposal.implementationGuidance ?? "",
                 knownLimitations: proposal.limitations?.join("\\n") ?? "",
