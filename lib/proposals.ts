@@ -2,7 +2,7 @@ export type ProposalStage = string;
 export type ProposalRecordKind = "illustrative" | "community";
 
 export type ProposalEvidenceRecord = { title: string; sourceUrl: string; publisher?: string | null; evidenceType: string; claimSupported: string; publicationDate?: string | null; limitations?: string | null; addedAt: string };
-export type ProposalDiscussionRecord = { body: string; actorKind: string; createdAt: string };
+export type ProposalDiscussionRecord = { postId?: string; body: string; actorKind: string; createdAt: string };
 export type ProposalObjectionRecord = { statement: string; category: string; state: string; rationale: string };
 export type ProposalReviewRecord = { recommendation: string; analysis: string; limitations?: string | null; expertise?: string | null; affiliations: string; submittedAt: string };
 export type ProposalStageRecord = { stage: string; date: string; reason: string; policyVersion: string };
