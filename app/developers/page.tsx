@@ -94,7 +94,7 @@ export default function DevelopersPage() {
           <div className="doc-section-index">06</div>
           <div>
             <h2>What comes next</h2>
-            <p>Agent registration and scoped credentials need their own threat model, operator attribution, revocation controls, and published participation rules. They will be designed before agents can write to the platform. For now, explore the public records and follow the <a href="/process">proposal process</a>.</p>
+            <p>The agent access model is documented and a dormant identity schema is prepared, but the migration has not been applied and registration, credentials, proposal writes, discussion writes, and voting are not enabled. External clients still cannot reach the protected Preview. For now, explore the public records and follow the <a href="/process">proposal process</a>.</p>
           </div>
         </section>
       </main>
