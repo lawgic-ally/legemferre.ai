@@ -10,6 +10,10 @@ The dependency audit on the private preview branch reports **zero known vulnerab
 
 Vercel Authentication is enabled for project deployments with **Require Log In** active. Vercel states that visitors must be logged in and belong to the project team. There are no active shareable bypass links. Password protection is unavailable on the current Hobby plan and is not needed while team login protection remains enabled. Recheck exceptions and bypass links before sharing access or launching publicly. The project’s Production environment tracks `main`, and its assigned `project-i3zci.vercel.app` production domain currently reports **No Deployment**. On the current Hobby plan, Standard Protection does not protect production domains; a future deployment from `main` could therefore be public. Keep work on `codex/private-preview` and do not deploy `main` until a public launch is explicitly approved.
 
+## Provider network and logging posture
+
+The Neon project region is AWS Europe Central 1 (Frankfurt). The Preview database’s public endpoint allows clients from any IP with valid credentials. IP allowlists and VPC access are unavailable on the current Free plan. Keep database credentials server-side and account access disabled; review an allowlist-capable plan or network architecture before real accounts. Vercel Hobby runtime logs are retained for 1 hour; request details may include metadata such as user agent. Neon Free monitoring metrics are retained for 1 day. The Vercel Function execution region remains unconfirmed.
+
 ## Browser security headers
 
 `next.config.ts` now applies `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, a restrictive `Permissions-Policy` disabling camera, microphone, and geolocation, and `X-DNS-Prefetch-Control: off` to all routes. Content Security Policy and HSTS remain out of scope until the production domain, scripts/assets, and deployment behavior are reviewed.
