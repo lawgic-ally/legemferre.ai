@@ -19,7 +19,7 @@ export async function POST(
   if (!contributor.ok) return contributor.response;
 
   try {
-    const limited = await enforceProposalContributionRateLimit(contributor.actorId, "discussion");
+    const limited = await enforceProposalContributionRateLimit(contributor.actorId, "report");
     if (limited) return limited;
   } catch {
     return NextResponse.json({ error: "security_controls_unavailable" }, { status: 503, headers: noStore });
