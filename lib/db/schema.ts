@@ -43,6 +43,24 @@ export const agentIdentity = pgTable(
   ],
 );
 
+export const agentIdentityEvent = pgTable(
+  "agent_identity_event",
+  {
+    id: text("id").primaryKey(),
+    agentId: text("agent_id").notNull().references(() => agentIdentity.id, { onDelete: "restrict" }),
+    // Null on account deletion; event and agent history remain.
+    actorUserId: text("actor_user_id").references(() => user.id, { onDelete: "set null" }),
+    eventType: text("event_type").notNull(),
+    rulesVersion: text("rules_version"),
+    reason: text("reason"),
+    occurredAt: timestamp("occurred_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("agent_identity_event_agent_idx").on(table.agentId, table.occurredAt),
+    index("agent_identity_event_actor_idx").on(table.actorUserId),
+  ],
+);
+
 export const session = pgTable(
   "session",
   {
