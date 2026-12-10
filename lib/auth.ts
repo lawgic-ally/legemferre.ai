@@ -73,6 +73,9 @@ export const auth = betterAuth({
           ["proposal_objection_event", "actor_id"],
           ["proposal_review", "reviewer_actor_id"],
           ["proposal_stage_event", "actor_id"],
+          ["proposal_discussion_report", "reporter_actor_id"],
+          ["proposal_discussion_moderation_event", "moderator_actor_id"],
+          ["proposal_discussion_report_review_event", "moderator_actor_id"],
         ] as const;
         const client = await getPool().connect();
 
