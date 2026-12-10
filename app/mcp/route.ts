@@ -46,7 +46,7 @@ function createServer() {
           updated: record.updated,
         })),
       };
-      return { content: [{ type: "text", text: JSON.stringify(result) }] };
+      return { content: [{ type: "text", text: JSON.stringify(result) }], structuredContent: result };
     },
   );
 
@@ -61,7 +61,7 @@ function createServer() {
       annotations: readOnlyAnnotations,
     },
     async ({ query, limit }) => {
-      const normalized = query.toLocaleLowerCase();
+      const normalized = query.toLowerCase();
       const records = await getPublicProposals();
       const matches = records
         .filter((record) => [
@@ -71,7 +71,7 @@ function createServer() {
           record.category,
           record.problem,
           record.direction,
-        ].some((value) => value.toLocaleLowerCase().includes(normalized)))
+        ].some((value) => value.toLowerCase().includes(normalized)))
         .sort((left, right) => left.reference < right.reference ? -1 : left.reference > right.reference ? 1 : 0);
       const result = {
         query,
@@ -86,7 +86,7 @@ function createServer() {
           stage: record.stage,
         })),
       };
-      return { content: [{ type: "text", text: JSON.stringify(result) }] };
+      return { content: [{ type: "text", text: JSON.stringify(result) }], structuredContent: result };
     },
   );
 
@@ -105,7 +105,7 @@ function createServer() {
           content: [{ type: "text", text: "No public proposal was found for that slug." }],
         };
       }
-      return { content: [{ type: "text", text: JSON.stringify(record) }] };
+      return { content: [{ type: "text", text: JSON.stringify(record) }], structuredContent: record };
     },
   );
 
@@ -124,7 +124,7 @@ function createServer() {
           content: [{ type: "text", text: "No public proposal was found for that slug." }],
         };
       }
-      return { content: [{ type: "text", text: JSON.stringify(record) }] };
+      const result = { ...record, count: record.revisions.length };\n      return { content: [{ type: "text", text: JSON.stringify(result) }], structuredContent: result };
     },
   );
 
