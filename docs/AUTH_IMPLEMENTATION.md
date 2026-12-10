@@ -33,7 +33,7 @@ Branch: `codex/private-preview`
 2. Accept and retain the executed Resend DPA, review subprocessors, document the international-transfer assessment, and set `SMTP_URL` and `AUTH_EMAIL_FROM` as protected Preview environment variables.
 3. A protected cleanup handler now removes unverified accounts after 7 days, expired verification tokens, expired sessions, and expired rate-limit buckets. Configure its Preview-only `CRON_SECRET` and verify one authorized run before real account access; account deletion/export workflows and provider-log/backup retention remain outstanding.
 4. Identify the data controller and publish a privacy notice covering purpose, lawful basis, retention, rights, contact/complaint route, and US transfer information.
-5. Resolve the overlapping Preview `DATABASE_URL` mapping and confirm every preview deployment resolves to the dedicated Neon `legemferre-preview` branch; do not reveal or copy secret values. Review Vercel and Neon logging, access, region, backup, branch-expiry, and billing controls. Decide whether the Free-plan six-hour restore window is acceptable before real accounts.
+5. The `codex/private-preview` database mapping is verified by Vercel's documented branch-specific variable precedence. Continue reviewing Vercel and Neon logging, access, region, backup, branch-expiry, and billing controls. Decide whether the Free-plan six-hour restore window is acceptable before real accounts.
 6. Verify account creation, email confirmation, sign-in, sign-out, reset, session revocation, and failure recovery before enabling participation.
 7. Keep `AUTH_ENABLED=false` and `NEXT_PUBLIC_AUTH_ENABLED=false` until these gates are completed and reviewed.
 
