@@ -251,3 +251,14 @@ export async function enforceProposalWriteRateLimit(
   );
   return result.allowed ? null : tooManyRequests(result.retryAfter);
 }
+
+export async function enforceProposalContributionRateLimit(
+  actorId: string,
+  action: "discussion" | "evidence",
+): Promise<Response | null> {
+  const limits = action === "discussion"
+    ? { scope: "proposal-discussion", windowSeconds: 60 * 60, maxRequests: 20 }
+    : { scope: "proposal-evidence", windowSeconds: 60 * 60, maxRequests: 10 };
+  const result = await consume(digest(actorId, limits.scope), limits);
+  return result.allowed ? null : tooManyRequests(result.retryAfter);
+}
