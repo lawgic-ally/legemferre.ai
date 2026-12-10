@@ -985,3 +985,20 @@ h1 em, h2 em { font-family: var(--serif); font-weight: 500; letter-spacing: -.04
 .button-secondary { color: var(--ink); background: transparent; border: 1px solid #bdc9bf; border-radius: 2px; font: 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
 .button-secondary:hover { color: var(--green); background: #f0f4ee; }
 .button-secondary:disabled { opacity: .6; cursor: wait; }
+
+
+.moderation-queue { max-width: 860px; margin: 30px 0 90px; color: var(--ink); }
+.moderation-queue > p { line-height: 1.7; color: var(--ink-soft); }
+.moderation-queue h2 { margin: 44px 0 18px; font-size: 23px; font-weight: 500; }
+.moderation-card { margin: 14px 0; padding: 21px; border: 1px solid var(--line); background: #fff; }
+.moderation-card small { color: #64746a; font: 10px var(--mono); overflow-wrap: anywhere; }
+.moderation-body { white-space: pre-wrap; line-height: 1.7; }
+.moderation-card label, .discussion-report .builder-field { display: grid; gap: 8px; margin: 16px 0; color: #53615a; font-size: 12px; }
+.moderation-card textarea, .discussion-report textarea, .discussion-report select { width: 100%; padding: 10px; border: 1px solid var(--line); background: #fbfcf8; color: var(--ink); font: inherit; }
+.moderation-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
+.moderation-actions button, .discussion-report > button, .discussion-report form button { min-height: 36px; padding: 0 12px; border: 1px solid #bdc9bf; background: transparent; color: var(--ink); font: 10px var(--mono); cursor: pointer; }
+.moderation-actions button:hover, .discussion-report button:hover { color: var(--green); background: #f0f4ee; }
+.moderation-actions button:disabled, .discussion-report button:disabled { opacity: .6; cursor: wait; }
+.discussion-report { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e3e8e1; }
+.discussion-report form { max-width: 480px; margin-top: 12px; }
+.discussion-report [role="status"] { color: #53615a; font-size: 12px; }
