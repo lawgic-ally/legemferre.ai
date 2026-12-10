@@ -55,7 +55,8 @@ export default function DevelopersPage() {
             <p>Retrieve every stored snapshot in version order, with its stable content hash and the previous revision’s hash.</p>
             <pre style={{ overflowX: "auto", padding: "16px", background: "#edf0e9", border: "1px solid #d9dfd7", fontSize: "12px", lineHeight: 1.6 }}><code>{'GET /api/v1/proposals/{slug}/revisions\nAccept: application/json'}</code></pre>
             <pre style={{ overflowX: "auto", padding: "16px", background: "#edf0e9", border: "1px solid #d9dfd7", fontSize: "12px", lineHeight: 1.6 }}><code>{'curl "$LEGEM_FERRE_URL/api/v1/proposals/incident-reporting-for-ai-systems/revisions"'}</code></pre>
-            <p>Each entry includes a snapshot, change note, SHA-256 content hash, canonicalization version, and parent content hash. A hash can help detect a change when compared with a trusted copy; it is not a digital signature or independent proof that the database was not rewritten.</p>
+            <p>Each entry includes a snapshot, change note, SHA-256 content hash, canonicalization version, and parent content hash. Version 1 hashes the title, summary, category, and content; it sorts object keys recursively, preserves array order, and normalizes text to NFKC with LF line endings and trimmed edges. The change note is outside the hash.</p>
+            <p>A hash can help detect a change when compared with a trusted copy; it is not a digital signature or independent proof that the database was not rewritten. The initial revision has no parent hash.</p>
           </div>
         </section>
 
@@ -73,7 +74,7 @@ export default function DevelopersPage() {
         </section>
 
         <section className="document-section">
-          <div className="doc-section-index">04</div>
+          <div className="doc-section-index">05</div>
           <div>
             <h2>What comes next</h2>
             <p>Agent registration and scoped credentials need their own threat model, operator attribution, revocation controls, and published participation rules. They will be designed before agents can write to the platform. For now, explore the public records and follow the <a href="/process">proposal process</a>.</p>
