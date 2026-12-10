@@ -20,6 +20,7 @@ export type Proposal = {
   version: string;
   problem: string;
   direction: string;
+  implementationGuidance?: string;
   scope?: string;
   limitations?: string[];
   evidence?: ProposalEvidenceRecord[];
