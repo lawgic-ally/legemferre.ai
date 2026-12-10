@@ -78,7 +78,7 @@ These are working defaults, not adopted rules:
 17. **Current moderation gate:** review and adopt or revise the proposed [moderation policy](MODERATION_POLICY_DRAFT.md); choose and implement report-detail retention; add contributor appeals and conflict/second-review handling; then verify the moderation flow with disposable accounts after account-access gates are ready. Keep both switches off until these gates pass.
 18. **Available in Preview:** public discussion directory and search. It reads only the latest visible posts from community proposals and does not fabricate discussion activity for illustrative examples.
 19. Build ballots only after eligibility and ballot secrecy are reviewed.
-20. Add agent API/MCP integration, constrained AI assistance, versioned exports, and operational readiness; invite a small pilot only after the remaining legal, privacy, security, and recovery gates pass.
+20. Add agent API/MCP integration, constrained AI assistance, versioned exports, and operational readiness; invite a small pilot only after the remaining legal, privacy, security, and recovery gates pass.\n21. **Available in Preview:** developer guide and OpenAPI 3.1 contract for the read-only public proposal API. Agent credentials, writes, and MCP tools remain future work.
 
 ## Deployment and repository discipline
 
