@@ -31,7 +31,7 @@ This policy records the current implementation target and provider-specific fact
 
 ## Provider access and regional controls
 
-Neon project `neon-citizens` is in AWS Europe Central 1 (Frankfurt). Its public internet endpoint is enabled and currently permits connections from any IP address with valid credentials. IP allowlisting and VPC access are unavailable on the current Free plan. This is acceptable only for the closed Preview with accounts disabled and secrets kept server-side; before real accounts, reassess network isolation or upgrade options and verify credential rotation/access procedures. Vercel Hobby runtime log retention is 1 hour; Vercel runtime log details can include request metadata such as user agent. The Vercel Function execution region has not yet been confirmed.
+Neon project `neon-citizens` is in AWS Europe Central 1 (Frankfurt). Its public internet endpoint is enabled and currently permits connections from any IP address with valid credentials. IP allowlisting and VPC access are unavailable on the current Free plan. This is acceptable only for the closed Preview with accounts disabled and secrets kept server-side; before real accounts, reassess network isolation or upgrade options and verify credential rotation/access procedures. Vercel Hobby runtime log retention is 1 hour; Vercel runtime log details can include request metadata such as user agent. Vercel Functions execute in Europe fra1 (Frankfurt), matching the Neon Preview database region (AWS Europe Central 1). This keeps the app-to-database runtime path within Frankfurt; it does not determine Vercel control-plane, email, or log processing locations.
 
 ## Resend retention and transfer facts
 
