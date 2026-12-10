@@ -151,3 +151,49 @@ export function proposalSlug(title: string, suffix: string): string {
     .replace(/-+$/g, "");
   return `${base || "proposal"}-${suffix.slice(0, 8).toLowerCase()}`;
 }
+
+export async function readProposalJson(
+  request: Request,
+): Promise<{ ok: true; value: unknown } | { ok: false; status: number; message: string }> {
+  if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) {
+    return { ok: false, status: 415, message: "Use application/json." };
+  }
+
+  const declaredLength = Number(request.headers.get("content-length") ?? 0);
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_PROPOSAL_BODY_BYTES) {
+    return { ok: false, status: 413, message: "The proposal request is too large." };
+  }
+
+  const reader = request.body?.getReader();
+  if (!reader) return { ok: false, status: 400, message: "The request body is empty." };
+
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > MAX_PROPOSAL_BODY_BYTES) {
+        await reader.cancel().catch(() => undefined);
+        return { ok: false, status: 413, message: "The proposal request is too large." };
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const body = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  try {
+    return { ok: true, value: JSON.parse(new TextDecoder().decode(body)) };
+  } catch {
+    return { ok: false, status: 400, message: "The request body is not valid JSON." };
+  }
+}
