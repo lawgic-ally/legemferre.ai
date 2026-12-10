@@ -1,4 +1,4 @@
-import { and, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import {
   proposal,
@@ -289,6 +289,66 @@ export async function isProposalOwner(slug: string, actorId: string): Promise<bo
     ))
     .limit(1);
   return Boolean(record);
+}
+
+
+export async function getPublicProposalRevisionHistory(slug: string) {
+  if (fixtureMode()) {
+    const item = proposals.find((candidate) => candidate.slug === slug);
+    return item
+      ? { reference: item.reference, slug: item.slug, recordKind: item.recordKind, revisions: [] }
+      : undefined;
+  }
+
+  const db = getDb();
+  const [record] = await db
+    .select({ id: proposal.id, reference: proposal.reference, slug: proposal.slug, recordKind: proposal.recordKind })
+    .from(proposal)
+    .where(eq(proposal.slug, slug))
+    .limit(1);
+  if (!record) return undefined;
+
+  const rows = await db
+    .select({
+      id: proposalRevision.id,
+      parentRevisionId: proposalRevision.parentRevisionId,
+      version: proposalRevision.version,
+      title: proposalRevision.title,
+      summary: proposalRevision.summary,
+      category: proposalRevision.category,
+      content: proposalRevision.content,
+      changeSummary: proposalRevision.changeSummary,
+      contentHash: proposalRevision.contentHash,
+      canonicalizationVersion: proposalRevision.canonicalizationVersion,
+      submittedAt: proposalRevision.submittedAt,
+    })
+    .from(proposalRevision)
+    .where(eq(proposalRevision.proposalId, record.id))
+    .orderBy(asc(proposalRevision.version));
+
+  const hashByRevisionId = new Map(rows.map((row) => [row.id, row.contentHash]));
+  return {
+    reference: record.reference,
+    slug: record.slug,
+    recordKind: record.recordKind === "illustrative" ? "illustrative" as const : "community" as const,
+    revisions: rows.map((row) => ({
+      version: row.version,
+      contentHash: row.contentHash,
+      parentContentHash: row.parentRevisionId
+        ? hashByRevisionId.get(row.parentRevisionId) ?? null
+        : null,
+      hashAlgorithm: "SHA-256" as const,
+      canonicalizationVersion: row.canonicalizationVersion,
+      submittedAt: row.submittedAt.toISOString(),
+      changeSummary: row.changeSummary ?? "Initial submitted revision.",
+      snapshot: {
+        title: row.title,
+        summary: row.summary,
+        category: row.category,
+        content: row.content as ProposalRevisionContent,
+      },
+    })),
+  };
 }
 
 
