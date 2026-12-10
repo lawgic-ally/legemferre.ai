@@ -8,7 +8,7 @@ The dependency audit on the private preview branch reports **zero known vulnerab
 
 ## Preview deployment access
 
-Vercel Authentication is enabled for project deployments with **Require Log In** active. Vercel states that visitors must be logged in and belong to the project team. There are no active shareable bypass links. Password protection is unavailable on the current Hobby plan and is not needed while team login protection remains enabled. Recheck exceptions and bypass links before sharing access or launching publicly.
+Vercel Authentication is enabled for project deployments with **Require Log In** active. Vercel states that visitors must be logged in and belong to the project team. There are no active shareable bypass links. Password protection is unavailable on the current Hobby plan and is not needed while team login protection remains enabled. Recheck exceptions and bypass links before sharing access or launching publicly. The project’s Production environment tracks `main`, and its assigned `project-i3zci.vercel.app` production domain currently reports **No Deployment**. On the current Hobby plan, Standard Protection does not protect production domains; a future deployment from `main` could therefore be public. Keep work on `codex/private-preview` and do not deploy `main` until a public launch is explicitly approved.
 
 ## Browser security headers
 
