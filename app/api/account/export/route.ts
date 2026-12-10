@@ -1,7 +1,7 @@
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { and, eq, inArray } from "drizzle-orm";
-import { getDb } from "@/lib/db";
+import { getDb, getPool } from "@/lib/db";
 import {
   account,
   proposal,
@@ -140,6 +140,17 @@ export async function GET() {
       ]);
 
     const postIds = posts.map((post) => post.id);
+    const ownReports = await getPool().query(
+      `SELECT r.id, r.post_id AS "postId", r.category, r.details, r.created_at AS "createdAt",
+              latest.state AS "latestState", latest.reason AS "latestReason"
+       FROM proposal_discussion_report r
+       LEFT JOIN LATERAL (
+         SELECT state, reason FROM proposal_discussion_report_review_event
+         WHERE report_id = r.id ORDER BY occurred_at DESC, id DESC LIMIT 1
+       ) latest ON true
+       WHERE r.reporter_actor_id = $1 ORDER BY r.created_at`,
+      [userId],
+    );
     const postVersions = postIds.length
       ? await db.select({
           postId: proposalDiscussionPostVersion.postId,
@@ -169,6 +180,7 @@ export async function GET() {
         activeAndRetained: sessions,
         credentialsOmitted: true,
       },
+      privateReports: ownReports.rows,
       publicContributions: {
         proposals: authoredProposals,
         revisions,
