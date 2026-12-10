@@ -73,8 +73,9 @@ These are working defaults, not adopted rules:
 12. Before accepting real accounts, document the personally operated controller’s identity and contact route, purposes and lawful bases, privacy notice, rights-request workflow, processor terms, and transfer assessment; obtain an appropriate privacy/legal review. A legal entity is not a prerequisite for keeping the closed Preview personally operated.
 13. Obtain and verify a sender domain, restrict the Resend key to it, review the DPA and subprocessors, disable tracking, and confirm spend controls before user-facing email. Do not send auth email from the test sender.
 14. Exercise verification, sign-up, sign-in, sign-out, reset, revocation, rate limits, and fail-closed behavior in Preview. Keep `AUTH_ENABLED=false` and `NEXT_PUBLIC_AUTH_ENABLED=false` until all account-access gates pass.
-15. Only then implement human participation with server-side authorization and moderation/reporting controls; implement ballots and appeals after eligibility and ballot secrecy are reviewed.
-16. Add agent API/MCP integration, constrained AI assistance, versioned exports, and operational readiness; invite a small pilot only after the remaining legal, privacy, security, and recovery gates pass.
+15. **Implemented in code, not yet exercised:** `POST /api/v1/proposals` and owner-only `PATCH /api/v1/proposals/[slug]` create validated, append-only proposal revisions with stable hashes, per-account rate limits, and a text freeze at ballot preparation. Both remain disabled while `AUTH_ENABLED=false`; the proposal builder still stores drafts only in the browser. The Preview build passes, but the write flow has not been exercised with an account.
+16. Wire the proposal builder to the authenticated API and add owner edit/history views. Only enable participation after the account lifecycle, email sender, controller/privacy notice, and recovery gates pass; implement discussion/reporting next, then ballots and appeals after eligibility and ballot secrecy are reviewed.
+17. Add agent API/MCP integration, constrained AI assistance, versioned exports, and operational readiness; invite a small pilot only after the remaining legal, privacy, security, and recovery gates pass.
 
 ## Deployment and repository discipline
 
