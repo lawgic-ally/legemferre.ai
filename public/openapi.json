@@ -372,14 +372,16 @@
           },
           "contentHash": {
             "type": "string",
-            "pattern": "^[a-f0-9]{64}$"
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "SHA-256 of the canonicalized title, summary, category, and content. This detects changes against a trusted copy but is not a digital signature."
           },
           "parentContentHash": {
             "type": [
               "string",
               "null"
             ],
-            "pattern": "^[a-f0-9]{64}$"
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "Hash of the referenced parent revision, or null when there is no parent or its record is missing."
           },
           "hashAlgorithm": {
             "type": "string",
@@ -387,7 +389,8 @@
           },
           "canonicalizationVersion": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "Version 1 normalizes text to NFKC, converts line endings to LF, trims field edges, sorts object keys recursively, and preserves array order. The change summary is excluded from the hash."
           },
           "submittedAt": {
             "type": "string",
