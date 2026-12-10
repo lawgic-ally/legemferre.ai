@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { headers } from "next/headers";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
- import { getPublicProposal } from "@/lib/proposal-records";
+ import { getPublicProposal, isProposalOwner } from "@/lib/proposal-records";
+import ProposalRevisionEditor from "@/components/ProposalRevisionEditor";
 
 
 export const dynamic = "force-dynamic";
@@ -31,6 +33,20 @@ export default async function ProposalPage({
   const proposal = await getPublicProposal(slug);
   if (!proposal) notFound();
 
+  let canEdit = false;
+  if (process.env.AUTH_ENABLED === "true" && proposal.recordKind === "community") {
+    try {
+      const { auth } = await import("@/lib/auth");
+      const session = await auth.api.getSession({
+        headers: await headers(),
+        query: { disableCookieCache: true },
+      });
+      if (session) canEdit = await isProposalOwner(slug, session.user.id);
+    } catch {
+      canEdit = false;
+    }
+  }
+
   return (
     <>
       <SiteHeader />
@@ -57,13 +73,30 @@ export default async function ProposalPage({
               <div><span>Version</span><strong>{proposal.recordKind === "illustrative" ? `Concept v${proposal.version}` : `Revision ${proposal.version}`}</strong></div>
               <div><span>Updated</span><strong>{proposal.updated}</strong></div>
             </div>
+            {canEdit && <ProposalRevisionEditor
+              slug={proposal.slug}
+              reference={proposal.reference}
+              initial={{
+                title: proposal.title,
+                summary: proposal.summary,
+                category: proposal.category,
+                problem: proposal.problem,
+                principle: proposal.direction,
+                requirements: proposal.requirements.join("\\n"),
+                scope: proposal.scope ?? "",
+                implementationGuidance: proposal.implementationGuidance ?? "",
+                knownLimitations: proposal.limitations?.join("\\n") ?? "",
+                openQuestions: proposal.questions.join("\\n"),
+                changeSummary: "",
+              }}
+            />}
             <div className="document-section" id="problem">
               <div className="doc-section-index">01</div>
               <div><h2>The problem</h2><p>{proposal.problem}</p></div>
             </div>
             <div className="document-section" id="direction">
               <div className="doc-section-index">02</div>
-              <div><h2>Possible direction</h2><p>{proposal.direction}</p></div>
+              <div><h2>Possible direction</h2><p>{proposal.direction}</p>{proposal.implementationGuidance ? <><h3>Implementation guidance</h3><p>{proposal.implementationGuidance}</p></> : null}</div>
             </div>
             <div className="document-section" id="scope">
               <div className="doc-section-index">03</div>
