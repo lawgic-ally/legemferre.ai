@@ -34,3 +34,8 @@ Keep the override until Drizzle Kit removes the legacy loader or the dependency 
 - Review advisories for direct and transitive dependencies; distinguish development-only impact, but still patch reachable affected code where a compatible fix exists.
 - Prefer the smallest tested remediation. Avoid broad forced upgrades that change unrelated dependency majors.
 - Keep all builds and databases separate from the independent app at `localhost:4173`.
+
+
+## Proposal write API
+
+The proposal write endpoints remain unavailable while `AUTH_ENABLED=false`. When explicitly enabled, they require a verified Better Auth session, same-origin JSON, bounded request bodies, server-side field validation, and per-account rate limits. Proposal revisions are append-only and receive a canonical SHA-256 hash; edits are limited to the owner and are refused from ballot preparation onward. The write flow has not yet been exercised with a real session, so it remains gated until the disposable-account review.
