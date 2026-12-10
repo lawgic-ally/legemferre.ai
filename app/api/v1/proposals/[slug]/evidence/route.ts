@@ -36,7 +36,7 @@ function readHttpsUrl(value: unknown): string | null {
   if (!text) return null;
   try {
     const url = new URL(text);
-    const hostname = url.hostname.toLowerCase().replace(/^\\[|\\]$/g, "").replace(/\\.$/, "");
+    const hostname = url.hostname.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.$/, "");
     const localHostname = hostname === "localhost" || hostname.endsWith(".localhost")
       || hostname.endsWith(".local") || hostname.endsWith(".internal");
     if (url.protocol !== "https:" || !hostname || url.username || url.password
