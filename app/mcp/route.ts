@@ -6,11 +6,72 @@ import {
   getPublicProposals,
 } from "@/lib/proposal-records";
 
+const proposalSummaryOutputSchema = z.object({
+  recordKind: z.enum(["illustrative", "community"]),
+  reference: z.string(),
+  slug: z.string(),
+  title: z.string(),
+  summary: z.string(),
+  category: z.string(),
+  stage: z.string(),
+  version: z.string().optional(),
+  updated: z.string().optional(),
+});
+
+const listOutputSchema = z.object({
+  count: z.number().int().nonnegative(),
+  items: z.array(proposalSummaryOutputSchema),
+});
+
+const searchOutputSchema = z.object({
+  query: z.string(),
+  count: z.number().int().nonnegative(),
+  items: z.array(proposalSummaryOutputSchema.omit({ version: true, updated: true })),
+});
+
+const proposalOutputSchema = z.record(z.string(), z.unknown());
+
+const revisionOutputSchema = z.object({
+  version: z.number().int().positive(),
+  contentHash: z.string(),
+  parentContentHash: z.string().nullable(),
+  hashAlgorithm: z.literal("SHA-256"),
+  canonicalizationVersion: z.number().int().positive(),
+  submittedAt: z.string(),
+  changeSummary: z.string(),
+  snapshot: z.object({
+    title: z.string(),
+    summary: z.string(),
+    category: z.string(),
+    content: z.object({
+      problem: z.string(),
+      scope: z.string(),
+      principle: z.string(),
+      requirements: z.array(z.object({
+        key: z.string(),
+        text: z.string(),
+        rationale: z.string().optional(),
+      })),
+      implementationGuidance: z.string().nullable(),
+      knownLimitations: z.array(z.string()),
+      openQuestions: z.array(z.string()),
+    }),
+  }),
+});
+
+const revisionHistoryOutputSchema = z.object({
+  reference: z.string(),
+  slug: z.string(),
+  recordKind: z.enum(["illustrative", "community"]),
+  revisions: z.array(revisionOutputSchema),
+  count: z.number().int().nonnegative(),
+});
+
 const readOnlyAnnotations = {
   readOnlyHint: true,
   destructiveHint: false,
   openWorldHint: false,
-};
+} as const;
 
 function createServer() {
   const server = new McpServer({ name: "legem-ferre", version: "0.1.0" });
@@ -24,6 +85,7 @@ function createServer() {
         recordKind: z.enum(["illustrative", "community"]).optional(),
         limit: z.number().int().min(1).max(50).default(20),
       }),
+      outputSchema: listOutputSchema,
       annotations: readOnlyAnnotations,
     },
     async ({ category, recordKind, limit }) => {
@@ -58,6 +120,7 @@ function createServer() {
         query: z.string().trim().min(1).max(160),
         limit: z.number().int().min(1).max(20).default(10),
       }),
+      outputSchema: searchOutputSchema,
       annotations: readOnlyAnnotations,
     },
     async ({ query, limit }) => {
@@ -95,6 +158,7 @@ function createServer() {
     {
       description: "Read a public proposal with its current content, visible discussion, evidence, reviews, and history where available.",
       inputSchema: z.object({ slug: z.string().trim().min(1).max(120) }),
+      outputSchema: proposalOutputSchema,
       annotations: readOnlyAnnotations,
     },
     async ({ slug }) => {
@@ -105,7 +169,8 @@ function createServer() {
           content: [{ type: "text", text: "No public proposal was found for that slug." }],
         };
       }
-      return { content: [{ type: "text", text: JSON.stringify(record) }], structuredContent: record };
+      const result = JSON.parse(JSON.stringify(record)) as Record<string, unknown>;
+      return { content: [{ type: "text", text: JSON.stringify(result) }], structuredContent: result };
     },
   );
 
@@ -114,6 +179,7 @@ function createServer() {
     {
       description: "Read stored proposal snapshots in version order, including content and parent hashes. Hashes are not digital signatures.",
       inputSchema: z.object({ slug: z.string().trim().min(1).max(120) }),
+      outputSchema: revisionHistoryOutputSchema,
       annotations: readOnlyAnnotations,
     },
     async ({ slug }) => {
@@ -124,7 +190,8 @@ function createServer() {
           content: [{ type: "text", text: "No public proposal was found for that slug." }],
         };
       }
-      const result = { ...record, count: record.revisions.length };\n      return { content: [{ type: "text", text: JSON.stringify(result) }], structuredContent: result };
+      const result = { ...record, count: record.revisions.length };
+      return { content: [{ type: "text", text: JSON.stringify(result) }], structuredContent: result };
     },
   );
 
