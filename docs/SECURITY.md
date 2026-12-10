@@ -39,3 +39,8 @@ Keep the override until Drizzle Kit removes the legacy loader or the dependency 
 ## Proposal write API
 
 The proposal write endpoints remain unavailable while `AUTH_ENABLED=false`. When explicitly enabled, they require a verified Better Auth session, same-origin JSON, bounded request bodies, server-side field validation, and per-account rate limits. Proposal revisions are append-only and receive a canonical SHA-256 hash; edits are limited to the owner and are refused from ballot preparation onward. The write flow has not yet been exercised with a real session, so it remains gated until the disposable-account review.
+
+
+## Discussion and evidence contribution routes
+
+The proposal discussion and evidence routes share the verified-human, same-origin boundary, 24 KiB request cap, and HMAC-based per-account rate limits. Discussion text is stored as a new version with state `pending`; the public reader excludes it until a human moderator changes its state. Evidence links must use HTTPS and are stored against the latest proposal revision; the application does not fetch submitted URLs, and the record view labels sources as contributor-submitted and unverified. No moderation interface is available yet. Keep account access disabled until moderation procedures are implemented and reviewed.
