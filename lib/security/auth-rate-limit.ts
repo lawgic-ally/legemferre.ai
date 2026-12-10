@@ -237,3 +237,17 @@ export async function enforceAuthRateLimit(request: Request): Promise<Response |
   );
   return emailResult.allowed ? null : tooManyRequests(emailResult.retryAfter);
 }
+
+export async function enforceProposalWriteRateLimit(
+  actorId: string,
+  action: "create" | "revise",
+): Promise<Response | null> {
+  const limits = action === "create"
+    ? { scope: "proposal-create", windowSeconds: 60 * 60, maxRequests: 5 }
+    : { scope: "proposal-revise", windowSeconds: 60 * 60, maxRequests: 20 };
+  const result = await consume(
+    digest(actorId, limits.scope),
+    limits,
+  );
+  return result.allowed ? null : tooManyRequests(result.retryAfter);
+}
