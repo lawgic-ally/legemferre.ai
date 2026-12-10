@@ -62,6 +62,45 @@
           }
         }
       }
+    },
+    "/api/v1/proposals/{slug}/revisions": {
+      "get": {
+        "operationId": "listProposalRevisions",
+        "summary": "List public proposal revisions",
+        "description": "Returns the proposal's stored revision snapshots in version order. Actor identifiers are omitted. Illustrative fixtures without persisted snapshots return an empty revisions array.",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Revision history",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevisionHistory"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No public proposal was found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -265,6 +304,183 @@
               "message": {
                 "type": "string"
               }
+            }
+          }
+        }
+      },
+      "RevisionHistory": {
+        "type": "object",
+        "required": [
+          "apiVersion",
+          "generatedAt",
+          "reference",
+          "slug",
+          "recordKind",
+          "revisions",
+          "count"
+        ],
+        "properties": {
+          "apiVersion": {
+            "type": "string",
+            "const": "1"
+          },
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "recordKind": {
+            "type": "string",
+            "enum": [
+              "illustrative",
+              "community"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "revisions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProposalRevision"
+            }
+          }
+        }
+      },
+      "ProposalRevision": {
+        "type": "object",
+        "required": [
+          "version",
+          "contentHash",
+          "parentContentHash",
+          "hashAlgorithm",
+          "canonicalizationVersion",
+          "submittedAt",
+          "changeSummary",
+          "snapshot"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "contentHash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "parentContentHash": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "hashAlgorithm": {
+            "type": "string",
+            "const": "SHA-256"
+          },
+          "canonicalizationVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "submittedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "changeSummary": {
+            "type": "string"
+          },
+          "snapshot": {
+            "$ref": "#/components/schemas/ProposalRevisionSnapshot"
+          }
+        }
+      },
+      "ProposalRevisionSnapshot": {
+        "type": "object",
+        "required": [
+          "title",
+          "summary",
+          "category",
+          "content"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "content": {
+            "$ref": "#/components/schemas/ProposalRevisionContent"
+          }
+        }
+      },
+      "ProposalRevisionContent": {
+        "type": "object",
+        "required": [
+          "problem",
+          "scope",
+          "principle",
+          "requirements",
+          "knownLimitations",
+          "openQuestions"
+        ],
+        "properties": {
+          "problem": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "principle": {
+            "type": "string"
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "key",
+                "text"
+              ],
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "implementationGuidance": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "knownLimitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "openQuestions": {
+            "type": "array",
+            "items": {
+              "type": "string"
             }
           }
         }
