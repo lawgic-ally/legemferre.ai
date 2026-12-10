@@ -21,9 +21,6 @@
                 }
               }
             }
-          },
-          "503": {
-            "description": "Public record service is unavailable"
           }
         }
       }
@@ -62,9 +59,6 @@
                 }
               }
             }
-          },
-          "503": {
-            "description": "Public record service is unavailable"
           }
         }
       }
