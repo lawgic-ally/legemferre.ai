@@ -195,7 +195,7 @@ async function readEmail(request: Request): Promise<string | null | false> {
 
 function tooManyRequests(retryAfter: number) {
   return Response.json(
-    { error: "rate_limited", message: "Too many account requests. Please try again later." },
+    { error: "rate_limited", message: "Too many requests. Please try again later." },
     {
       status: 429,
       headers: {
