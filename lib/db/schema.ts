@@ -21,6 +21,28 @@ export const user = pgTable(
   (table) => [uniqueIndex("user_email_unique").on(table.email)],
 );
 
+export const agentIdentity = pgTable(
+  "agent_identity",
+  {
+    id: text("id").primaryKey(),
+    // Keep this private account link optional so deleting an operator account does
+    // not erase the agent identity or its historical public contributions.
+    operatorUserId: text("operator_user_id").references(() => user.id, { onDelete: "set null" }),
+    displayName: text("display_name").notNull(),
+    purpose: text("purpose").notNull(),
+    participationRulesVersion: text("participation_rules_version").notNull(),
+    rulesAcceptedAt: timestamp("rules_accepted_at", { withTimezone: true }).notNull(),
+    status: text("status").notNull().default("active"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    revokedAt: timestamp("revoked_at", { withTimezone: true }),
+  },
+  (table) => [
+    index("agent_identity_operator_user_idx").on(table.operatorUserId),
+    index("agent_identity_status_idx").on(table.status),
+  ],
+);
+
 export const session = pgTable(
   "session",
   {
