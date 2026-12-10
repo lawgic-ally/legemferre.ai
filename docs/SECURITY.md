@@ -44,3 +44,8 @@ The proposal write endpoints remain unavailable while `AUTH_ENABLED=false`. When
 ## Discussion and evidence contribution routes
 
 The proposal discussion and evidence routes share the verified-human, same-origin boundary, 24 KiB request cap, and HMAC-based per-account rate limits. Discussion text is stored as a new version with state `pending`; the public reader excludes it until a human moderator changes its state. Evidence links must use HTTPS and are stored against the latest proposal revision; the application does not fetch submitted URLs, and the record view labels sources as contributor-submitted and unverified. No moderation interface is available yet. Keep account access disabled until moderation procedures are implemented and reviewed.
+
+
+## Discussion moderation
+
+The moderation API and page are available only when both `AUTH_ENABLED=true` and `MODERATION_ENABLED=true`, and the verified account ID is explicitly listed in the server-only `MODERATOR_USER_IDS`. The client cannot grant itself access. Mutation requests enforce same-origin and require a reason. Reports are private and do not reveal reporter identity to the public. Moderation decisions are append-only; post disposition is represented by a new discussion version. Keep these environment controls unset while preview participation is closed. Migration files `0002_discussion_moderation.sql` and `0003_moderation_actor_anonymization.sql` must be applied in order to the dedicated Preview database before enabling either switch.
