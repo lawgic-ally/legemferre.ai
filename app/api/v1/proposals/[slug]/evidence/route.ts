@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { isIP } from "node:net";
 import { NextResponse } from "next/server";
 import { getPool } from "@/lib/db";
 import { readProposalJson } from "@/lib/proposal-write";
@@ -35,7 +36,11 @@ function readHttpsUrl(value: unknown): string | null {
   if (!text) return null;
   try {
     const url = new URL(text);
-    if (url.protocol !== "https:" || !url.hostname || url.username || url.password) return null;
+    const hostname = url.hostname.toLowerCase().replace(/^\\[|\\]$/g, "").replace(/\\.$/, "");
+    const localHostname = hostname === "localhost" || hostname.endsWith(".localhost")
+      || hostname.endsWith(".local") || hostname.endsWith(".internal");
+    if (url.protocol !== "https:" || !hostname || url.username || url.password
+        || url.port || localHostname || isIP(hostname) !== 0) return null;
     return url.toString();
   } catch {
     return null;
