@@ -132,7 +132,7 @@ export default async function ProposalPage({
               <div className="doc-section-index">06</div>
               <div>
                 <h2>Evidence and sources</h2>
-                <p className="section-intro">A real proposal should cite primary sources, explain how evidence was gathered, and distinguish verified facts from assumptions.</p>
+                <p className="section-intro">A real proposal should cite primary sources, explain how evidence was gathered, and distinguish verified facts from assumptions. Community-submitted sources are not independently verified by this page.</p>
                 {proposal.evidence?.length ? <ul className="record-list">{proposal.evidence.map((item) => <li key={item.sourceUrl}><a href={item.sourceUrl} target="_blank" rel="noreferrer">{item.title} ↗</a><span>{item.publisher || "Source"} · {item.evidenceType}{item.publicationDate ? ` · published ${item.publicationDate}` : ""} · added {item.addedAt}</span><p>{item.claimSupported}</p>{item.limitations ? <p className="record-list-note">Limitations: {item.limitations}</p> : null}</li>)}</ul> : <div className="record-empty-state"><strong>No evidence attached</strong><span>This record has no source bundle yet. Links, publication dates, relevant extracts, and limitations will be recorded here.</span></div>}
               </div>
             </div>
