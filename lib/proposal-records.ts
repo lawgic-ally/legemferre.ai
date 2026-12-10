@@ -1,4 +1,4 @@
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import {
   proposal,
@@ -112,6 +112,7 @@ export async function getPublicProposals(): Promise<Proposal[]> {
       version: String(row.version),
       problem: content.problem,
       direction: content.principle,
+      implementationGuidance: content.implementationGuidance ?? undefined,
       scope: content.scope,
       limitations: content.knownLimitations,
       requirements: Array.isArray(content.requirements)
@@ -272,4 +273,19 @@ export async function getPublicProposal(slug: string): Promise<Proposal | undefi
       };
     }),
   };
+}
+
+export async function isProposalOwner(slug: string, actorId: string): Promise<boolean> {
+  if (fixtureMode()) return false;
+  const db = getDb();
+  const [record] = await db
+    .select({ id: proposal.id })
+    .from(proposal)
+    .where(and(
+      eq(proposal.slug, slug),
+      eq(proposal.creatorActorId, actorId),
+      eq(proposal.recordKind, "community"),
+    ))
+    .limit(1);
+  return Boolean(record);
 }
