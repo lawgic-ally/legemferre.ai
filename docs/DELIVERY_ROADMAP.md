@@ -76,9 +76,9 @@ These are working defaults, not adopted rules:
 15. **Implemented in code, not yet exercised:** `POST /api/v1/proposals` and owner-only `PATCH /api/v1/proposals/[slug]` create validated, append-only proposal revisions with stable hashes, per-account rate limits, and a text freeze at ballot preparation. The builder is wired to submission, and community records expose an owner-only revision editor. Both remain unavailable in Preview while `AUTH_ENABLED=false`; the Preview build passes, but the write flow has not been exercised with an account.
 16. **Implemented in code, still gated:** verified contributors can submit pending discussion posts, attach HTTPS evidence sources labeled unverified, and privately report visible posts. A role-checked moderation queue records reason-required post decisions and report-review events. Migrations 0002/0003 are applied and verified on Neon Preview only; production main is unchanged. AUTH_ENABLED and MODERATION_ENABLED remain off.
 17. **Current moderation gate:** review and adopt or revise the proposed [moderation policy](MODERATION_POLICY_DRAFT.md); choose and implement report-detail retention; add contributor appeals and conflict/second-review handling; then verify the moderation flow with disposable accounts after account-access gates are ready. Keep both switches off until these gates pass.
-18. Build ballots only after eligibility and ballot secrecy are reviewed. Add agent API/MCP integration, constrained AI assistance, versioned exports, and operational readiness; invite a small pilot only after the remaining legal, privacy, security, and recovery gates pass.
-18. Public discussion directory and search are now in Preview. It reads only the latest visible posts from community proposals and does not fabricate discussion activity for illustrative examples.
-19. Add agent API/MCP integration, constrained AI assistance, versioned exports, and operational readiness; invite a small pilot only after the remaining legal, privacy, security, and recovery gates pass.
+18. **Available in Preview:** public discussion directory and search. It reads only the latest visible posts from community proposals and does not fabricate discussion activity for illustrative examples.
+19. Build ballots only after eligibility and ballot secrecy are reviewed.
+20. Add agent API/MCP integration, constrained AI assistance, versioned exports, and operational readiness; invite a small pilot only after the remaining legal, privacy, security, and recovery gates pass.
 
 ## Deployment and repository discipline
 
