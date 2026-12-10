@@ -64,6 +64,20 @@ export default function LaunchExperience({ authEnabled = false }: { authEnabled?
     return () => window.removeEventListener("wheel", onWheel);
   }, []);
 
+  function getReturnTo(): string {
+    const requested = new URL(window.location.href).searchParams.get("returnTo");
+    if (!requested) return "/workspace";
+    try {
+      const target = new URL(requested, window.location.origin);
+      if (target.origin !== window.location.origin || target.pathname === "/launch" || target.pathname === "/auth") {
+        return "/workspace";
+      }
+      return `${target.pathname}${target.search}${target.hash}`;
+    } catch {
+      return "/workspace";
+    }
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!authEnabled) {
@@ -98,7 +112,7 @@ export default function LaunchExperience({ authEnabled = false }: { authEnabled?
           email,
           password,
           name: nickname,
-          callbackURL: "/workspace",
+          callbackURL: getReturnTo(),
         });
         if (error) {
           setMessage(error.status === 503
@@ -115,7 +129,7 @@ export default function LaunchExperience({ authEnabled = false }: { authEnabled?
             : "We could not sign you in. Check your details and try again.");
           return;
         }
-        router.push("/workspace");
+        router.push(getReturnTo());
         router.refresh();
       }
     } catch {
