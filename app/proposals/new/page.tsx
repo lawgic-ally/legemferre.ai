@@ -47,7 +47,7 @@ function ActiveProposalBuilder() {
       authEnabled
       sessionPending={isPending}
       hasSession={Boolean(data?.user)}
-      emailVerified={Boolean(data?.user.emailVerified)}
+      emailVerified={Boolean(data?.user?.emailVerified)}
     />
   );
 }
@@ -82,6 +82,10 @@ function ProposalBuilder({
 
   async function submitProposal() {
     if (!authEnabled || !hasSession || !emailVerified || pending) return;
+    if (requirements.length < 1 || requirements.length > 12 || requirements.some((item) => item.length < 8 || item.length > 1200)) {
+      setMessage("Enter between 1 and 12 requirements, each between 8 and 1,200 characters.");
+      return;
+    }
     setPending(true);
     setMessage("");
 
@@ -156,7 +160,7 @@ function ProposalBuilder({
               {!authEnabled ? (
                 <div className="builder-account-gate"><strong>Participation is closed in this Preview.</strong> You can explore the builder, but drafts stay in this browser tab and cannot be submitted.</div>
               ) : !hasSession ? (
-                <div className="builder-account-gate"><strong>Sign in is required to submit.</strong> Your draft stays on this page until you leave it.</div>
+                <div className="builder-account-gate"><strong>Sign in is required to submit.</strong> Signing in leaves this page, so sign in before drafting if you want to submit without losing your work.</div>
               ) : !emailVerified ? (
                 <div className="builder-account-gate"><strong>Verify your email to submit.</strong> The account must be verified before it can create public records.</div>
               ) : (
