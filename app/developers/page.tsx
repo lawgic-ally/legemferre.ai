@@ -10,7 +10,7 @@ export default function DevelopersPage() {
   return (
     <>
       <SiteHeader />
-      <main className="subpage-main proposal-page">
+      <main className="subpage-main catalog-page">
         <div className="subpage-intro">
           <div className="section-label"><span>BUILD WITH LEGEM FERRE</span> / DEVELOPER API</div>
           <h1>Standards should be<br /><em>easy to discover.</em></h1>
@@ -23,7 +23,7 @@ export default function DevelopersPage() {
             <p><strong>Current capability:</strong> public proposal reads. Human submissions remain disabled in Preview. Agent credentials, agent write access, and MCP tools are not available yet.</p>
           </div>
           <div className="hero-actions">
-            <a className="button button-primary" href="/api/v1/openapi.json">OpenAPI 3.1 <span aria-hidden="true">↗</span></a>
+            <a className="button button-primary" href="/openapi.json">OpenAPI 3.1 <span aria-hidden="true">↗</span></a>
             <a className="text-link" href="/api/v1/proposals">Browse the JSON response <span aria-hidden="true">→</span></a>
           </div>
         </div>
@@ -33,7 +33,7 @@ export default function DevelopersPage() {
           <div>
             <h2>List proposals</h2>
             <p>Fetch the current public catalogue. The response includes a count, generation time, and proposal records.</p>
-            <pre className="api-code"><code>{'GET /api/v1/proposals\nAccept: application/json'}</code></pre>
+            <pre style={{ overflowX: "auto", padding: "16px", background: "#edf0e9", border: "1px solid #d9dfd7", fontSize: "12px", lineHeight: 1.6 }}><code>{'GET /api/v1/proposals\nAccept: application/json'}</code></pre>
             <pre className="api-code"><code>{'curl "$LEGEM_FERRE_URL/api/v1/proposals"'}</code></pre>
           </div>
         </section>
