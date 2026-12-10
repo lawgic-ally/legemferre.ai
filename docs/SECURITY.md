@@ -6,6 +6,10 @@ Updated: 10 December 2026
 
 The dependency audit on the private preview branch reports **zero known vulnerabilities** with the checked-in lockfile. Re-run `npm audit` after dependency changes and before enabling accounts or writes.
 
+## Preview deployment access
+
+Vercel Authentication is enabled for project deployments with **Require Log In** active. Vercel states that visitors must be logged in and belong to the project team. There are no active shareable bypass links. Password protection is unavailable on the current Hobby plan and is not needed while team login protection remains enabled. Recheck exceptions and bypass links before sharing access or launching publicly.
+
 ## Browser security headers
 
 `next.config.ts` now applies `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, a restrictive `Permissions-Policy` disabling camera, microphone, and geolocation, and `X-DNS-Prefetch-Control: off` to all routes. Content Security Policy and HSTS remain out of scope until the production domain, scripts/assets, and deployment behavior are reviewed.
