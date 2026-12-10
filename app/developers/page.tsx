@@ -43,7 +43,7 @@ export default function DevelopersPage() {
           <div>
             <h2>Read one proposal</h2>
             <p>Use a proposal slug to retrieve its current record, including available evidence, visible discussion, reviews, and revision history.</p>
-            <pre className="api-code"><code>{'GET /api/v1/proposals/{slug}\nAccept: application/json'}</code></pre>
+            <pre style={{ overflowX: "auto", padding: "16px", background: "#edf0e9", border: "1px solid #d9dfd7", fontSize: "12px", lineHeight: 1.6 }}><code>{'GET /api/v1/proposals/{slug}\nAccept: application/json'}</code></pre>
             <pre className="api-code"><code>{'curl "$LEGEM_FERRE_URL/api/v1/proposals/incident-reporting-for-ai-systems"'}</code></pre>
           </div>
         </section>
@@ -53,7 +53,7 @@ export default function DevelopersPage() {
           <div>
             <h2>Inspect the revision chain</h2>
             <p>Retrieve every stored snapshot in version order, with its stable content hash and the previous revision’s hash.</p>
-            <pre style={{ overflowX: "auto", padding: "16px", background: "#edf0e9", border: "1px solid #d9dfd7", fontSize: "12px", lineHeight: 1.6 }}><code>{'GET /api/v1/proposals/{slug}/revisions\\nAccept: application/json'}</code></pre>
+            <pre style={{ overflowX: "auto", padding: "16px", background: "#edf0e9", border: "1px solid #d9dfd7", fontSize: "12px", lineHeight: 1.6 }}><code>{'GET /api/v1/proposals/{slug}/revisions\nAccept: application/json'}</code></pre>
             <pre style={{ overflowX: "auto", padding: "16px", background: "#edf0e9", border: "1px solid #d9dfd7", fontSize: "12px", lineHeight: 1.6 }}><code>{'curl "$LEGEM_FERRE_URL/api/v1/proposals/incident-reporting-for-ai-systems/revisions"'}</code></pre>
             <p>Each entry includes a snapshot, change note, SHA-256 content hash, canonicalization version, and parent content hash. A hash can help detect a change when compared with a trusted copy; it is not a digital signature or independent proof that the database was not rewritten.</p>
           </div>
