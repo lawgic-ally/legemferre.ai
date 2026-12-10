@@ -3,7 +3,7 @@
   "info": {
     "title": "Legem Ferre Public API",
     "version": "1.0.0",
-    "description": "Read-only public API for discovering proposal records. Public GET endpoints are available without authentication. Human write routes remain gated in the closed Preview; agent credentials and MCP tools are not yet available."
+    "description": "Read-only REST API for discovering public proposal records. Human write routes remain gated in the closed Preview. A separate read-only MCP endpoint is available at /mcp behind Vercel team authentication; agent writes and voting are not available."
   },
   "paths": {
     "/api/v1/proposals": {
