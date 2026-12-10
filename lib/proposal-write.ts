@@ -127,7 +127,7 @@ function canonicalize(value: unknown): string {
       .sort(([left], [right]) => left.localeCompare(right));
     return `{${entries.map(([key, item]) => `${JSON.stringify(key)}:${canonicalize(item)}`).join(",")}}`;
   }
-  return JSON.stringify(value);
+  return JSON.stringify(value) ?? "null";
 }
 
 export function hashProposalRevision(input: ProposalWriteInput): string {
@@ -142,7 +142,7 @@ export function hashProposalRevision(input: ProposalWriteInput): string {
 
 export function proposalSlug(title: string, suffix: string): string {
   const base = title.normalize("NFKD")
-    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/\\p{M}/gu, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
@@ -154,7 +154,7 @@ export function proposalSlug(title: string, suffix: string): string {
 export async function readProposalJson(
   request: Request,
 ): Promise<{ ok: true; value: unknown } | { ok: false; status: number; message: string }> {
-  if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) {
+  if (request.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase() !== "application/json") {
     return { ok: false, status: 415, message: "Use application/json." };
   }
 
@@ -179,6 +179,8 @@ export async function readProposalJson(
       }
       chunks.push(value);
     }
+  } catch {
+    return { ok: false, status: 400, message: "The request body could not be read." };
   } finally {
     reader.releaseLock();
   }
@@ -191,7 +193,7 @@ export async function readProposalJson(
   }
 
   try {
-    return { ok: true, value: JSON.parse(new TextDecoder().decode(body)) };
+    return { ok: true, value: JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(body)) };
   } catch {
     return { ok: false, status: 400, message: "The request body is not valid JSON." };
   }
