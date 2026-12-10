@@ -1,10 +1,14 @@
 # Dependency security notes
 
-Updated: 8 December 2026
+Updated: 10 December 2026
 
 ## Current status
 
 The dependency audit on the private preview branch reports **zero known vulnerabilities** with the checked-in lockfile. Re-run `npm audit` after dependency changes and before enabling accounts or writes.
+
+## Browser security headers
+
+`next.config.ts` now applies `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, a restrictive `Permissions-Policy` disabling camera, microphone, and geolocation, and `X-DNS-Prefetch-Control: off` to all routes. Content Security Policy and HSTS remain out of scope until the production domain, scripts/assets, and deployment behavior are reviewed.
 
 ## Remediated: esbuild development server advisory
 
