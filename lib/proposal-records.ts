@@ -326,7 +326,7 @@ export async function getPublicProposalRevisionHistory(slug: string) {
     .where(eq(proposalRevision.proposalId, record.id))
     .orderBy(asc(proposalRevision.version));
 
-  const hashByRevisionId = new Map(rows.map((row) => [row.id, row.contentHash]));
+  const hashByRevisionId = new Map(rows.map((row) => [row.id, row.contentHash] as const));
   return {
     reference: record.reference,
     slug: record.slug,
