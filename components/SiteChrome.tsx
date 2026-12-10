@@ -19,9 +19,9 @@ export function SiteHeader() {
       </a>
       <nav className="main-nav" aria-label="Main navigation">
         <a href="/standards">Standards</a>
+        <a href="/discussions">Discussions</a>
         <a href="/governance">Governance</a>
         <a href="/process">Process board</a>
-        <a href="/#process">How it works</a>
         <a href="/#principles">Principles</a>
       </nav>
       <a className="header-link" href="/launch">Launch app <Arrow diagonal /></a>
@@ -39,6 +39,7 @@ export function SiteFooter() {
       <p>Voluntary standards for a technology that affects us all.</p>
       <div className="footer-links">
         <a href="/governance">Governance</a>
+        <a href="/discussions">Discussions</a>
         <a href="/#principles">Principles</a>
         <a href="/#process">Process</a>
         <a href="https://github.com/lawgic-ally/legemferre.ai">GitHub <Arrow diagonal /></a>
