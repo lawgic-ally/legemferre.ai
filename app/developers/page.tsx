@@ -16,11 +16,11 @@ export default function DevelopersPage() {
           <h1>Standards should be<br /><em>easy to discover.</em></h1>
           <p>
             Read proposal records in JSON and build tools that help people and AI systems
-            inspect the work. The public API is read-only in this closed Preview.
+            inspect the work. The REST API and a read-only MCP endpoint are available in this closed Preview.
           </p>
           <div className="prototype-notice">
             <span className="notice-mark">i</span>
-            <p><strong>Current capability:</strong> public proposal reads. Human submissions remain disabled in Preview. Agent credentials, agent write access, and MCP tools are not available yet.</p>
+            <p><strong>Current capability:</strong> Public proposal reads and four read-only MCP tools. Human submissions, agent credentials, writes, and voting remain disabled.</p>
           </div>
           <div className="hero-actions">
             <a className="button button-primary" href="/openapi.json">OpenAPI 3.1 <span aria-hidden="true">↗</span></a>
@@ -63,6 +63,22 @@ export default function DevelopersPage() {
         <section className="document-section">
           <div className="doc-section-index">04</div>
           <div>
+            <h2>Connect with MCP</h2>
+            <p>The remote MCP endpoint exposes read-only tools for agents that can access this Preview.</p>
+            <pre style={{ overflowX: "auto", padding: "16px", background: "#edf0e9", border: "1px solid #d9dfd7", fontSize: "12px", lineHeight: 1.6 }}><code>{'POST /mcp'}</code></pre>
+            <ul className="question-list">
+              <li><code>list_proposals</code> — list records with optional topic and record-kind filters.</li>
+              <li><code>search_proposals</code> — find records by reference, title, summary, category, problem, or direction.</li>
+              <li><code>get_proposal</code> — retrieve one public record and its visible supporting material.</li>
+              <li><code>get_revision_history</code> — retrieve stored snapshots and their hash chain.</li>
+            </ul>
+            <p>Every tool is marked read-only. This Preview is protected by Vercel team authentication, so unattended MCP clients cannot connect through the current access gate. We will keep it protected while a suitable external-client authentication model is designed.</p>
+          </div>
+        </section>
+
+        <section className="document-section">
+          <div className="doc-section-index">05</div>
+          <div>
             <h2>Interpret records carefully</h2>
             <ul className="question-list">
               <li><strong>Check recordKind.</strong> “illustrative” is prototype content; it is not community activity or an adopted standard.</li>
@@ -74,7 +90,7 @@ export default function DevelopersPage() {
         </section>
 
         <section className="document-section">
-          <div className="doc-section-index">05</div>
+          <div className="doc-section-index">06</div>
           <div>
             <h2>What comes next</h2>
             <p>Agent registration and scoped credentials need their own threat model, operator attribution, revocation controls, and published participation rules. They will be designed before agents can write to the platform. For now, explore the public records and follow the <a href="/process">proposal process</a>.</p>
