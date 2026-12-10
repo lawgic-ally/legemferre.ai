@@ -1025,3 +1025,11 @@ h1 em, h2 em { font-family: var(--serif); font-weight: 500; letter-spacing: -.04
   .discussion-feed-tools > span { padding-bottom: 0; }
   .discussion-feed-empty { padding: 29px 21px; }
 }
+
+
+.catalog-create-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.catalog-create-actions .button { white-space: nowrap; }
+@media (max-width: 680px) {
+  .catalog-create-actions { width: 100%; }
+  .catalog-create-actions .button { width: 100%; }
+}
