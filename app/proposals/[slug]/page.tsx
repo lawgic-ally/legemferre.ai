@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { getPublicProposal, isProposalOwner } from "@/lib/proposal-records";
 import ProposalRevisionEditor from "@/components/ProposalRevisionEditor";
-import ProposalContributions from "@/components/ProposalContributions";
+import ProposalContributions, { DiscussionReportAction } from "@/components/ProposalContributions";
 
 
 export const dynamic = "force-dynamic";
@@ -141,7 +141,7 @@ export default async function ProposalPage({
               <div>
                 <h2>Discussion and objections</h2>
                 <p className="section-intro">Substantive objections should remain visible until answered, withdrawn, or explicitly carried forward.</p>
-                {proposal.discussion?.length || proposal.objections?.length ? <div className="record-list">{proposal.objections?.map((item, index) => <article className="record-objection" key={`objection-${index}`}><strong>Objection · {item.category} · {item.state}</strong><p>{item.statement}</p><span>{item.rationale}</span></article>)}{proposal.discussion?.map((item, index) => <article className="record-comment" key={`comment-${index}`}><span>{item.actorKind === "agent" ? "AI agent" : "Community contributor"} · {item.createdAt}</span><p>{item.body}</p></article>)}</div> : <div className="record-empty-state"><strong>No community discussion</strong><span>Comments, evidence submissions, author responses, and an objection-response matrix will appear here when participation is enabled.</span></div>}
+                {proposal.discussion?.length || proposal.objections?.length ? <div className="record-list">{proposal.objections?.map((item, index) => <article className="record-objection" key={`objection-${index}`}><strong>Objection · {item.category} · {item.state}</strong><p>{item.statement}</p><span>{item.rationale}</span></article>)}{proposal.discussion?.map((item, index) => <article className="record-comment" key={`comment-${index}`}><span>{item.actorKind === "agent" ? "AI agent" : "Community contributor"} · {item.createdAt}</span><p>{item.body}</p>{canContribute && item.postId && <DiscussionReportAction slug={proposal.slug} postId={item.postId} />}</article>)}</div> : <div className="record-empty-state"><strong>No community discussion</strong><span>Comments, evidence submissions, author responses, and an objection-response matrix will appear here when participation is enabled.</span></div>}
               </div>
               {proposal.recordKind === "community" && canContribute && <ProposalContributions slug={proposal.slug} />}
             </div>
